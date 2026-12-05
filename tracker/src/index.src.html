@@ -440,11 +440,12 @@ function viewCareer() {
   });
   if (EXTRAS.length) {
     var groups = {}, order = [];
-    EXTRAS.forEach(function (x) { if (!groups[x.topic]) { groups[x.topic] = []; order.push(x.topic); } groups[x.topic].push(x); });
-    h += '<div class="card"><h3>Role and interview videos (' + EXTRAS.length + ')</h3><div class="small muted" style="margin-bottom:6px">Optional. Interview-prep channels often sell courses and disagree on details, so treat these as one view and confirm formats with each recruiter.</div>' + order.map(function (g) {
+    var ex = EXTRAS.filter(function (x) { return vlang === 'all' || (vlang === 'en' ? x.lg === 'en' : String(x.lg).indexOf('te') === 0); });
+    ex.forEach(function (x) { if (!groups[x.topic]) { groups[x.topic] = []; order.push(x.topic); } groups[x.topic].push(x); });
+    h += '<div class="card"><h3>Role, career and interview videos (' + ex.length + ')</h3><div class="small muted" style="margin-bottom:6px">Optional. Interview-prep channels often sell courses and disagree on details, so treat these as one view and confirm formats with each recruiter.</div>' + order.map(function (g) {
       return '<div class="ph">' + esc(g) + '</div>' + groups[g].map(function (x) {
         var chk = x.v === 1 ? '<span class="pill ok">title checked</span>' : x.v === 2 ? '<span class="pill ok">video exists</span>' : '<span class="small muted">seen in search, not opened</span>';
-        return '<div class="item"><span>&#9654;</span><div class="tx">' + (ytOk(x.u) ? '<a class="readlink" target="_blank" rel="noopener noreferrer" href="' + esc(x.u) + '">' + esc(x.t) + '</a>' : esc(x.t)) + ' ' + chk + (x.old ? ' <span class="pill High">may be dated</span>' : '') + '<div class="small muted">' + esc(x.ch || '') + (x.len ? ' &middot; ' + esc(x.len) : '') + (x.w ? ' &middot; ' + esc(x.w) : '') + '</div></div></div>';
+        return '<div class="item"><span>&#9654;</span><div class="tx"><span class="pill ' + (String(x.lg).indexOf('te') === 0 ? 'Medium' : 'no') + '">' + (String(x.lg).indexOf('te') === 0 ? 'తెలుగు' : 'English') + '</span>' + (ytOk(x.u) ? '<a class="readlink" target="_blank" rel="noopener noreferrer" href="' + esc(x.u) + '">' + esc(x.t) + '</a>' : esc(x.t)) + ' ' + chk + (x.old ? ' <span class="pill High">may be dated</span>' : '') + '<div class="small muted">' + esc(x.ch || '') + (x.len ? ' &middot; ' + esc(x.len) : '') + (x.w ? ' &middot; ' + esc(x.w) : '') + '</div></div></div>';
       }).join('');
     }).join('') + '</div>';
   }
