@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE 6-month plan and daily tracker</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--muted:#6b6b66;--line:#e4e3de;--accent:#2f6f4f;--accent-soft:#e6f1ea;--crit:#b3261e;--high:#b35c0e;--med:#2f6fb3;--nice:#6f6f68;--warn:#fff4dd}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#f7f7f5 0%,#eaf0ec 100%) fixed;color:var(--ink)}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+.card,.row,.wk,.stat,.status{background:rgba(255,255,255,.87);backdrop-filter:blur(3px)}
+.status{background:rgba(230,241,234,.95)}.status.warn{background:rgba(255,244,221,.96)}
+header{position:sticky;top:0;z-index:5;background:rgba(247,247,245,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 16px 0}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+.sync{font-size:12px;color:var(--muted);margin-left:auto}
+.sync.ok{color:var(--accent)}.sync.bad{color:var(--crit)}
+.bar{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0}
+.bar>span{display:block;height:100%;background:var(--accent);transition:width .25s}
+.sumline{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.sumline b{color:var(--ink)}
+nav{display:flex;gap:2px;margin-top:8px;overflow-x:auto}
+nav button{border:0;border-bottom:3px solid transparent;background:none;padding:8px 14px;font:inherit;cursor:pointer;color:var(--muted);white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+main{max-width:860px;margin:0 auto;padding:16px 16px 80px}
+button,select,input,textarea{font:inherit}
+.btn{padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.btn:hover{border-color:#999}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.danger{color:var(--crit)}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid currentColor;margin-right:6px;white-space:nowrap}
+.pill.Critical{color:var(--crit)}.pill.High{color:var(--high)}.pill.Medium{color:var(--med)}.pill.Nice-to-have{color:var(--nice)}
+.pill.ok{color:var(--accent)}.pill.no{color:var(--muted)}
+.dayhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.dayhead h2{margin:0;font-size:20px;flex:1;min-width:220px}
+.status{background:var(--accent-soft);border:1px solid #c5dccd;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.status.warn{background:var(--warn);border-color:#ecd9a8}
+.item{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item input[type=checkbox]{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);cursor:pointer}
+.item.done .tx{color:var(--muted);text-decoration:line-through}
+.readlink{font-weight:600;color:#1a5fb4;text-decoration:none}
+.readlink:hover{text-decoration:underline}
+pre{background:#1f2328;color:#e6edf3;padding:12px 14px;border-radius:8px;overflow-x:auto;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 0;white-space:pre}
+.row{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:start;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:6px}
+.row.done{opacity:.55}.row.done .t{text-decoration:line-through}
+.row input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent)}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.wk summary{cursor:pointer;padding:10px 14px;list-style:none;display:flex;gap:10px;align-items:center}
+.wk summary::-webkit-details-marker{display:none}
+.wk summary .wt{flex:1}.wk summary .wc{font-size:12px;color:var(--muted);white-space:nowrap}
+.wk .body{padding:0 14px 12px}
+.wk .goal{font-size:13px;color:var(--muted);margin-bottom:8px}
+.dl{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer;border:0;background:none;width:100%;text-align:left}
+.dl:hover{background:var(--bg)}
+.dl .dn{width:50px;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.dl .dt{flex:1}.dl .dm{font-size:12px;color:var(--muted)}
+.dl.cal{box-shadow:inset 3px 0 0 var(--accent)}
+.dl.done .dt{color:var(--muted);text-decoration:line-through}
+textarea{width:100%;min-height:70px;padding:8px;border:1px solid var(--line);border-radius:8px;margin-top:4px}
+input[type=number],input[type=date],input[type=search]{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+input[type=search]{width:100%}
+.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat .n{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12px;color:var(--muted)}
+.heat{display:grid;grid-template-columns:repeat(26,1fr);gap:3px}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--line);display:block}
+.heat i.d{background:var(--accent)}.heat i.m{background:#d9a441}
+.subj{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.subj button{padding:5px 10px;border:1px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;font-size:13px}
+.subj button.on{border-color:var(--accent);background:var(--accent-soft)}
+.mod{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 6px}
+select.sm,input.sm{padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.prac{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.prac:first-of-type{border-top:0}.prac .pn{flex:1}.prac .pc{font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+.app{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.ph{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 4px}
+.mot{font-size:12px;padding:3px 10px}
+@media(max-width:560px){.heat{grid-template-columns:repeat(13,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>FDE 6-month plan</h1><span class="sync" id="sync">starting…</span><button class="btn mot" id="mot" type="button" aria-label="Toggle 3D background motion">3D: on</button></div>
+  <div class="bar"><span id="bar" style="width:0"></span></div>
+  <div class="sumline" id="sum"></div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"><p class="muted">Loading plan…</p></main>
+
+<!--BGJS-->
+<script>
+(function () {
+'use strict';
+var KEY = 'fde-plan-v2', OLD = 'junior-fde-tracker-v1';
+var DEFAULT_START = '2026-12-07';
+var PLAN = [], WEEKS = [], TOPICS = [], TBYID = {};
+function newState() { return { v: 1, u: 0, startDate: DEFAULT_START, days: {}, topics: {}, wk: {}, car: {}, apps: [], prac: {} }; }
+var S = newState();
+var GAPS = [1, 3, 7, 21, 45];
+var CORE = 182;   // days 183 and up are the optional bonus week
+var PRAC = [['decomp', 'Decomposition drills (talk through a vague customer problem)', 12], ['code', 'Timed coding, no AI tools, 45 min', 30], ['learn', 'Learning-interview drills (pick up an unfamiliar tool or language fast)', 6], ['behav', 'Behavioral stories rehearsed out loud', 8], ['mock', 'Full mock interviews with another person', 4]];
+var CAREER = [
+ ['Months 1 to 2 (days 1 to 60)', [['c1', 'GitHub profile README written, 3 repos pinned'], ['c2', 'Small commits with clear messages most days'], ['c3', 'Start a learning log you can later turn into write-ups']]],
+ ['Month 3 (days 61 to 90)', [['c4', 'One project deployed at a public URL'], ['c5', 'Its README is readable by a non-technical person: what it does, who it is for, how to run it'], ['c6', 'README has a "what broke and how I fixed it" section']]],
+ ['Month 4 (days 91 to 120)', [['c7', 'One-page resume, each bullet = action + tech + a number'], ['c8', 'LinkedIn updated to match the resume'], ['c9', '5 short conversations with people in forward deployed, solutions or implementation roles'], ['c10', 'Apply to 3 low-stakes roles for practice'], ['c11', 'Ask each company recruiter what the interview loop looks like (formats change)']]],
+ ['Month 5 (days 121 to 150)', [['c12', '3 to 5 minute demo video of your best project, with a working link'], ['c13', 'Case study write-up: problem, constraints, decisions, result'], ['c14', '6 behavioral stories ready (ambiguity, failure, ownership, customer, conflict, learning fast)'], ['c15', '2 full mock interviews with a person: one decomposition, one coding'], ['c16', 'Checked eligibility: graduation date, work authorization, travel willingness, background-check readiness'], ['c17', 'Written your own view on AI safety and responsible deployment (labs ask)']]],
+ ['Month 6 (days 151 to 182)', [['c18', 'Asked for 3 warm intros or referrals'], ['c19', 'If targeting Palantir, checked their Build to Apply route and submitted a demo'], ['c20', 'Applied in volume: forward deployed, solutions, implementation, integration, applied AI roles'], ['c21', 'Weekly application review: update the tracker, follow up after 7 days'], ['c22', 'Can defend the capstone under rapid follow-up questions']]]
+];
+var DRILLS = {
+ decomp: ['A regional farm co-op loses about 12% of its produce between farm and store. You have one day on site. Who do you talk to, what do you ask first, and what is the smallest thing you could build in a week?', 'Two hospital systems keep patient records in different formats and staff re-type data. Scope a first version and say how you would know it worked.', 'A logistics client says "our deliveries are late". Break the problem down, name the data you need, and pick the first metric.', 'A bank wants an AI assistant for call-centre staff. List the questions you would ask before choosing any model.', 'A city wants to cut emergency response times. Who are the users, what is the constraint, what is the MVP?', 'A manufacturer wants to predict machine failures but has data in five spreadsheets. Plan your first two weeks.', 'A retailer wants an agent that answers supplier emails. What can go wrong, and how do you contain it?', 'A school district wants to track student attendance across schools. Scope it to something you can ship in two weeks.', 'An energy company asks for "an AI dashboard". Role-play the first meeting: what do you ask?', 'A customer is unhappy that your pilot gave a wrong answer in front of their boss. What do you do in the next hour, day and week?', 'Estimate the value and risk of automating invoice processing for a company with 20 people in finance.', 'A government agency needs a data pipeline but cannot let data leave their network. Design the deployment.'],
+ code: ['Hash map: find two numbers that add to a target; then group anagrams.', 'Two pointers or sliding window: longest substring without repeating characters.', 'Sorting and intervals: merge overlapping intervals; meeting rooms.', 'Graph search: number of islands (BFS or DFS); shortest path in a grid.', 'Stack and parsing: valid parentheses; evaluate a simple expression.', 'Heap: top K frequent items; merge K sorted lists.', 'SQL: second highest salary per department using a window function; running totals.', 'Parse messy input: read a CSV with bad rows, clean it, aggregate by key, report errors.'],
+ learn: ['Pick a tool you have never used (jq, awk, DuckDB, or a small query language). Read only its quick-start for 10 minutes, then solve 3 tasks with it.', 'Take an open-source repo you have never seen. In 30 minutes find where one feature lives and explain how it works.', 'Read a short spec for a made-up mini query language, then write 3 queries in it with no help.', 'Debug a failing test in unfamiliar code: write down your hypotheses before changing anything.', 'Learn one new library from its docs in 20 minutes and use it to solve a small task.', 'Re-implement a small part of a tool you use daily, from its docs only.'],
+ behav: ['Tell me about a time you faced an unclear problem and had to decide what to do first.', 'Tell me about a project that failed or went badly. What did you change after?', 'Tell me about a time you explained something technical to a non-technical person.', 'Tell me about a time you owned something end to end.', 'Tell me about a disagreement and how it ended.', 'Tell me about something you taught yourself quickly and how.', 'Why forward deployed work, rather than a pure product team?', 'What is your view on deploying AI safely for customers?']
+};
+var DRILL_ORDER = ['decomp', 'code', 'learn', 'behav'];
+var DRILL_NAME = { decomp: 'Decomposition', code: 'Timed coding (no AI tools)', learn: 'Learning interview', behav: 'Behavioral' };
+var tab = 'today', viewDay = 1, subj = 'All', imp = 'All', q = '', openWeeks = {};
+var sync = { db: null, ref: null, state: 'local', saving: false, dirty: false, timer: null };
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function $(id) { return document.getElementById(id); }
+function safeUrl(u) { return /^https:\/\//.test(u) ? u : '#'; }
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function parseYmd(s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function addDays(s, n) { var d = parseYmd(s); d.setDate(d.getDate() + n); return d; }
+function fmt(d) { return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }); }
+function dayDiff(a, b) { return Math.round((parseYmd(b) - parseYmd(a)) / 86400000); }
+function isDone(n) { return !!(S.days[n] && S.days[n].done); }
+function dayRec(n) { return S.days[n] || (S.days[n] = {}); }
+
+/* ---------- persistence ---------- */
+function clean() {
+  var o = { v: 1, u: S.u, startDate: S.startDate, days: {}, topics: {}, wk: {}, car: {}, apps: [], prac: {} };
+  Object.keys(S.days).forEach(function (k) {
+    var d = S.days[k], r = {};
+    if (d.done) { r.done = 1; r.at = d.at; }
+    if (d.mins) r.mins = d.mins;
+    if (d.note) r.note = String(d.note).slice(0, 800);
+    if (d.rv) r.rv = d.rv;
+    if (d.rd) r.rd = d.rd;
+    var st = Object.keys(d.steps || {}).filter(function (x) { return d.steps[x]; });
+    if (st.length) r.steps = st.join(',');
+    if (Object.keys(r).length) o.days[k] = r;
+  });
+  Object.keys(S.topics).forEach(function (k) { if (S.topics[k]) o.topics[k] = 1; });
+  Object.keys(S.wk || {}).forEach(function (k) { var w = S.wk[k]; if (w && (w.plan || w.rev)) o.wk[k] = { plan: String(w.plan || '').slice(0, 400), rev: String(w.rev || '').slice(0, 400) }; });
+  Object.keys(S.car || {}).forEach(function (k) { if (S.car[k]) o.car[k] = 1; });
+  (S.apps || []).slice(0, 80).forEach(function (a) { o.apps.push({ id: a.id, co: String(a.co || '').slice(0, 60), role: String(a.role || '').slice(0, 80), st: a.st, at: a.at }); });
+  Object.keys(S.prac || {}).forEach(function (k) { if (S.prac[k]) o.prac[k] = S.prac[k]; });
+  return o;
+}
+function inflate(o) {
+  var s = newState(); s.u = +o.u || 0; s.startDate = o.startDate || DEFAULT_START; s.topics = o.topics || {}; s.wk = o.wk || {}; s.car = o.car || {}; s.apps = o.apps || []; s.prac = o.prac || {};
+  Object.keys(o.days || {}).forEach(function (k) {
+    var d = o.days[k], steps = {};
+    String(d.steps || '').split(',').forEach(function (x) { if (x) steps[x] = true; });
+    s.days[k] = { done: !!d.done, at: d.at, mins: d.mins, note: d.note, steps: steps, rv: d.rv, rd: d.rd };
+  });
+  return s;
+}
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(clean())); } catch (e) {} }
+function touch(soft) { S.u = Date.now(); saveLocal(); schedulePush(); if (soft) renderHeader(); else render(); }
+function setSync(state, text) {
+  sync.state = state;
+  var el = $('sync'); el.textContent = text; el.className = 'sync ' + (state === 'ok' ? 'ok' : state === 'err' ? 'bad' : '');
+}
+function schedulePush() {
+  if (!sync.ref) { setSync('local', 'Saved on this device only'); return; }
+  sync.dirty = true; setSync('saving', 'Saving…');
+  clearTimeout(sync.timer); sync.timer = setTimeout(push, 900);
+}
+function push() {
+  if (!sync.ref || sync.saving || !sync.dirty) return;
+  sync.saving = true; sync.dirty = false;
+  var body = clean();
+  sync.ref.set(body).then(function () {
+    sync.saving = false;
+    if (sync.dirty) { push(); } else setSync('ok', 'Synced to your account');
+  }, function (e) {
+    sync.saving = false; sync.dirty = true;
+    setSync('err', 'Sync failed (' + (e && e.code ? e.code : 'error') + '). Kept on this device.');
+  });
+}
+function loadLocal() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { S = inflate(JSON.parse(raw)); return; }
+  } catch (e) {}
+  try {
+    var old = JSON.parse(localStorage.getItem(OLD) || '{}') || {};
+    Object.keys(old).forEach(function (k) { if (old[k]) S.topics[k] = true; });
+  } catch (e) {}
+}
+function initSync() {
+  var to = setTimeout(function () { if (!sync.ref) setSync('local', 'Saved on this device only (sync unavailable)'); }, 10000);
+  Promise.all([claude.use('db'), claude.use('user')]).then(function (r) {
+    var db = r[0], user = r[1];
+    if (!db || !user) { clearTimeout(to); setSync('local', 'Saved on this device only'); return null; }
+    return user.id().then(function (id) {
+      clearTimeout(to);
+      if (!id) { setSync('local', 'Saved on this device only (not signed in)'); return; }
+      sync.ref = db.doc('data/users/' + id + '/progress');
+      var first = true;
+      sync.ref.onSnapshot(function (snap) {
+        if (snap.metadata && snap.metadata.hasPendingWrites) return;
+        var remote = snap.exists ? inflate(snap.data()) : null;
+        if (remote && remote.u > S.u) {
+          S = remote; saveLocal(); render(); setSync('ok', 'Synced to your account');
+        } else if (first && (!remote || remote.u < S.u) && (S.u > 0 || Object.keys(S.topics).length)) {
+          if (!S.u) S.u = Date.now();
+          sync.dirty = true; push();
+        } else if (!sync.saving && !sync.dirty) setSync('ok', 'Synced to your account');
+        first = false;
+      }, function (e) { setSync('err', 'Sync stopped (' + (e && e.code ? e.code : 'error') + '). Kept on this device.'); });
+    });
+  }).catch(function () { clearTimeout(to); setSync('local', 'Saved on this device only'); });
+}
+
+/* ---------- derived ---------- */
+function calDay() { return dayDiff(S.startDate, ymd(new Date())) + 1; }
+function nextUp() { for (var i = 1; i <= CORE; i++) if (!isDone(i)) return i; return CORE + 1; }
+function stats() {
+  var done = 0, bonus = 0, mins = 0, streak = 0, w7 = 0, nowS = ymd(new Date());
+  Object.keys(S.days).forEach(function (k) { var d = S.days[k]; if (d.done) { if (+k > CORE) bonus++; else done++; if (d.at) { var ag = dayDiff(ymd(new Date(d.at)), nowS); if (ag >= 0 && ag < 7) w7++; } } mins += +d.mins || 0; });
+  var cd = calDay(), best = 0, run = 0;
+  for (var i = 1; i <= CORE; i++) { if (isDone(i)) { run++; if (run > best) best = run; } else run = 0; }
+  for (var j = Math.min(cd, CORE); j >= 1; j--) { if (isDone(j)) streak++; else if (j === cd) continue; else break; }
+  var td = 0, cr = 0, crDone = 0;
+  TOPICS.forEach(function (t) { var d = !!S.topics[t.id]; if (d) td++; if (t.importance === 'Critical') { cr++; if (d) crDone++; } });
+  return { done: done, bonus: bonus, mins: mins, streak: streak, week7: w7, car: Object.keys(S.car || {}).length, prac: Object.keys(S.prac || {}).reduce(function (a, k) { return a + (S.prac[k] || 0); }, 0), best: best, td: td, cr: cr, crDone: crDone };
+}
+function topicsOfDay(d) { return (d.topics || []).map(function (id) { return TBYID[id]; }).filter(Boolean); }
+
+function dueReviews() {
+  var today = ymd(new Date()), out = [];
+  Object.keys(S.days).forEach(function (k) {
+    var d = S.days[k]; if (!d.done || !d.at) return;
+    var st = d.rv || 0; if (st >= GAPS.length) return;
+    var base = d.rd || ymd(new Date(d.at)), over = dayDiff(base, today) - GAPS[st];
+    if (over >= 0 && PLAN[+k - 1]) out.push({ n: +k, st: st, over: over });
+  });
+  out.sort(function (a, b) { return b.over - a.over; });
+  return out.slice(0, 3);
+}
+var bgSig = '', lastTab = '';
+function setMot() { if (window.BG) $('mot').textContent = '3D: ' + BG.mode(); }
+function bgSync() {
+  if (!window.BG) return;
+  var wd = [], w, nu = nextUp(), td = {};
+  for (w = 1; w <= 26; w++) { var c = 0; for (var i = 0; i < PLAN.length; i++) if (PLAN[i].week === w && isDone(PLAN[i].n)) c++; wd.push(c); }
+  TOPICS.forEach(function (t) { if (S.topics[t.id]) td[t.id] = 1; });
+  var sig = tab + '|' + wd.join('') + '|' + Object.keys(td).length;
+  BG.setData({ weeks: wd, curWeek: nu <= CORE ? PLAN[nu - 1].week : 26, topics: TOPICS, topicsDone: td });
+  if (tab !== lastTab) { BG.show(tab); lastTab = tab; bgSig = sig; }
+  else if (sig !== bgSig) { BG.refresh(); bgSig = sig; }
+  setMot();
+}
+
+/* ---------- views ---------- */
+function renderHeader() {
+  var s = stats(), n = CORE;
+  $('bar').style.width = (s.done / n * 100) + '%';
+  var cd = calDay(), nu = nextUp(), beh = '';
+  if (cd < 1) beh = 'starts in ' + (1 - cd) + ' day' + (cd === 0 ? '' : 's');
+  else if (nu > n) beh = 'plan complete';
+  else if (nu < Math.min(cd, n)) beh = '<b style="color:var(--high)">' + (Math.min(cd, n) - nu) + ' day(s) behind</b>';
+  else if (nu > cd) beh = '<b style="color:var(--accent)">' + (nu - cd) + ' day(s) ahead</b>';
+  else beh = '<b style="color:var(--accent)">on schedule</b>';
+  $('sum').innerHTML = '<span><b>' + s.done + '</b>/' + n + ' days</span><span><b>' + (s.mins / 60).toFixed(1) + '</b> h logged</span><span><b>' + s.td + '</b>/' + TOPICS.length + ' topics</span><span>last 7 days <b>' + Math.min(s.week7, 7) + '</b>/7</span><span>streak <b>' + s.streak + '</b></span><span>' + beh + '</span>';
+  var tabs = [['today', 'Today'], ['plan', 'Plan'], ['topics', 'Topics'], ['progress', 'Progress'], ['career', 'Career'], ['settings', 'Settings']];
+  $('nav').innerHTML = tabs.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('');
+}
+function stepRow(key, n, html, plain) {
+  var on = !!(S.days[n] && S.days[n].steps && S.days[n].steps[key]);
+  return '<div class="item ' + (on ? 'done' : '') + '"><input type="checkbox" data-step="' + key + '" data-n="' + n + '"' + (on ? ' checked' : '') + '><div class="tx">' + html + '</div></div>';
+}
+function viewToday() {
+  if (!PLAN.length) return '<p class="muted">Loading plan…</p>';
+  var n = viewDay, nu = nextUp(), cd = calDay();
+  if (n < 1) n = 1;
+  if (n > PLAN.length) {
+    return '<div class="card"><h2>Core plan complete</h2><p>All ' + CORE + ' core days are done' + (stats().bonus < PLAN.length - CORE ? '. The optional bonus week (days ' + (CORE + 1) + ' to ' + PLAN.length + ') still has days left: <a href="#" data-goto="' + (CORE + 1) + '">open Day ' + (CORE + 1) + '</a>' : '') + '. Use the Topics tab to revisit anything, and keep working the Career tab.</p></div>';
+  }
+  var d = PLAN[n - 1], rec = S.days[n] || {}, wk = WEEKS[d.week - 1] || {};
+  var dt = n > CORE ? 'Optional bonus' : fmt(addDays(S.startDate, n - 1));
+  var h = '';
+  if (n > CORE) h += '<div class="status">Bonus week: optional newer platform features. Do the days in any order and any time after week 14, or before you start applying. They never change your Next up day or your ahead/behind count.</div>';
+  else if (cd < 1) h += '<div class="status">Your plan starts ' + esc(fmt(parseYmd(S.startDate))) + '. You can read ahead, or change the start date in Settings.</div>';
+  else if (n === nu && cd >= 1) h += '<div class="status">Next up: <b>Day ' + n + '</b>' + (nu < cd ? ' (calendar says day ' + Math.min(cd, PLAN.length) + '; catch up one day at a time, do not double up. A missed day is fine: never miss twice).' : nu > cd ? ' You are ahead of the calendar.' : ' On schedule.') + '</div>';
+  else if (n !== nu) h += '<div class="status warn">You are viewing Day ' + n + '. Your next unfinished day is <a href="#" data-goto="' + nu + '">Day ' + nu + '</a>.</div>';
+  var due = dueReviews();
+  if (due.length) {
+    h += '<div class="card"><h3>Review queue (about 10 minutes, closed book)</h3><div class="small muted">Answer each from memory first, in your head or on paper. Then be honest about how it went. Honest "fuzzy" answers make the schedule work.</div>' + due.map(function (r) {
+      var pd = PLAN[r.n - 1];
+      return '<div style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><b>Day ' + r.n + ': ' + esc(pd.title) + '</b>' + pd.check.slice(0, 2).map(function (qq) { return '<div class="small">&bull; ' + esc(qq) + '</div>'; }).join('') + '<div class="flex" style="margin-top:6px"><button class="btn" data-act="rv-ok" data-n="' + r.n + '">Recalled it</button><button class="btn" data-act="rv-bad" data-n="' + r.n + '">Fuzzy, repeat sooner</button></div></div>';
+    }).join('') + '</div>';
+  }
+  h += '<div class="dayhead"><button class="btn" data-goto="' + (n - 1) + '"' + (n <= 1 ? ' disabled' : '') + '>&larr;</button><h2>Day ' + n + ': ' + esc(d.title) + '</h2><button class="btn" data-goto="' + (n + 1) + '"' + (n >= PLAN.length ? ' disabled' : '') + '>&rarr;</button></div>';
+  h += '<div class="small muted" style="margin-bottom:10px">' + esc(dt) + ' &middot; Week ' + d.week + ': ' + esc(wk.title || '') + ' &middot; about ' + d.min + ' min' + (d.dow === 6 ? ' &middot; Sunday review' : '') + (rec.done ? ' &middot; <span class="pill ok">done</span>' : '') + '</div>';
+
+  var tp = topicsOfDay(d);
+  if (tp.length) {
+    h += '<div class="card"><h3>Topics this day covers</h3>' + tp.map(function (t) {
+      return '<div class="small" style="margin-bottom:3px"><span class="pill ' + esc(t.importance) + '">' + esc(t.importance) + '</span>' + esc(t.id) + ': ' + esc(t.topic) + '</div>';
+    }).join('') + '</div>';
+  }
+  h += '<div class="card"><h3>1. Read (' + d.read.length + ')</h3>' + d.read.map(function (r, i) {
+    var badge = r.v ? '<span class="pill ok" title="This link was checked against the live Anthropic docs index">link checked</span>'
+      : '<a class="small" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=' + encodeURIComponent(r.t) + '">not auto-checked: search the title</a>';
+    return stepRow('r' + i, n, '<a class="readlink" target="_blank" rel="noopener noreferrer" href="' + esc(safeUrl(r.u)) + '">' + esc(r.t) + '</a> ' + badge + '<div class="small muted">' + esc(r.w) + '</div>');
+  }).join('') + '</div>';
+  h += '<div class="card"><h3>2. Do (' + d.do.length + ' steps)</h3>' + d.do.map(function (x, i) { return stepRow('d' + i, n, esc(x)); }).join('') + '</div>';
+  if (d.ex) h += '<div class="card"><h3>Worked example</h3><pre>' + esc(d.ex) + '</pre></div>';
+  h += '<div class="card"><h3>3. Check yourself (answer out loud or in your notes)</h3>' + d.check.map(function (x, i) { return stepRow('c' + i, n, esc(x)); }).join('') + '</div>';
+  if (d.stretch) h += '<div class="card"><h3>Stretch (optional)</h3><div class="small">' + esc(d.stretch) + '</div></div>';
+  if (d.out) h += '<div class="card"><h3>Deliverable</h3><div>' + esc(d.out) + '</div></div>';
+
+  if (d.dow === 6) {
+    var qs = PLAN.filter(function (x) { return x.week === d.week && x.dow < 6 && x.check && x.check.length; });
+    h += '<div class="card"><h3>Mixed quiz from this week (closed book)</h3><div class="small muted" style="margin-bottom:4px">Mixing topics together is harder than reviewing one at a time, and it sticks better. Answer out loud before you look anything up.</div>' + qs.map(function (x, i) { return stepRow('q' + i, n, '<span class="muted small">Day ' + x.n + ':</span> ' + esc(x.check[0])); }).join('') + '</div>';
+    var wr = S.wk[d.week] || {};
+    h += '<div class="card"><h3>Weekly review and next week\'s plan</h3><label class="small">What went well, what to change<textarea id="wkrev" maxlength="400">' + esc(wr.rev || '') + '</textarea></label><label class="small" style="display:block;margin-top:8px">If-then plan for next week. Example: "If I sit down after dinner, then I open the tracker and do the next day before anything else."<textarea id="wkplan" maxlength="400">' + esc(wr.plan || '') + '</textarea></label></div>';
+    if (d.week >= 8) {
+      var ty = DRILL_ORDER[d.week % 4], bank = DRILLS[ty], hint = { decomp: 'Talk out loud, no code. Ask 5 clarifying questions, name the user and the goal, break it into parts, pick an MVP, say how you will measure success.', code: 'Set a 45 minute timer, no AI tools. Explain your approach before coding, then test edge cases.', learn: 'Set a 30 minute timer. Write down what you understood before you change anything.', behav: 'Answer in 2 minutes: situation, task, action, result. Record yourself and listen back.' }[ty];
+      h += '<div class="card"><h3>Interview drill: ' + DRILL_NAME[ty] + ' (optional, 30 to 45 min)</h3><div>' + esc(bank[(d.week * 5) % bank.length]) + '</div><div class="small muted" style="margin:6px 0">' + esc(hint) + '</div><button class="btn" data-act="prac" data-k="' + ty + '" data-d="1">Log one drill done</button> <span class="small muted">Logged so far: ' + (S.prac[ty] || 0) + '</span></div>';
+    }
+  }
+  h += '<div class="card"><h3>Log</h3><div class="flex"><label class="small">Minutes spent <input type="number" id="mins" min="0" max="600" step="5" style="width:90px" value="' + esc(rec.mins || '') + '" placeholder="' + d.min + '"></label></div>'
+    + '<label class="small" style="display:block;margin-top:8px">Notes: what clicked, what confused you, a question to look up<textarea id="note" maxlength="800">' + esc(rec.note || '') + '</textarea></label>'
+    + '<div class="flex" style="margin-top:10px">'
+    + (rec.done
+      ? '<button class="btn" data-act="undone" data-n="' + n + '">Mark not done</button><span class="small muted">Completed ' + esc(rec.at ? new Date(rec.at).toLocaleString() : '') + '</span>'
+      : '<button class="btn pri" data-act="done" data-n="' + n + '">Mark day ' + n + ' complete</button>' + (tp.length ? '<label class="small"><input type="checkbox" id="tick" checked> also tick the ' + tp.length + ' topic(s) above</label>' : ''))
+    + '</div></div>';
+  return h;
+}
+function viewPlan() {
+  var cd = calDay(), h = '<p class="small muted">26 core weeks, 6 study days and 1 review day each, plus an optional bonus week 27 of newer platform features. Tap a week to open it, then tap a day to open it in the Today tab. Green bar = today on your calendar.</p>';
+  WEEKS.forEach(function (w) {
+    var days = PLAN.filter(function (d) { return d.week === w.w; });
+    var dn = days.filter(function (d) { return isDone(d.n); }).length;
+    var isOpen = openWeeks[w.w] !== undefined ? openWeeks[w.w] : (cd >= days[0].n && cd <= days[days.length - 1].n);
+    h += '<details class="wk" data-w="' + w.w + '"' + (isOpen ? ' open' : '') + '><summary><span class="pill ' + (dn === days.length ? 'ok' : 'no') + '">' + (w.w > 26 ? 'Bonus' : 'W' + w.w) + '</span><span class="wt"><b>' + esc(w.title) + '</b></span><span class="wc">' + dn + '/' + days.length + '</span></summary><div class="body"><div class="goal">' + esc(w.goal) + '<br><b>Output:</b> ' + esc(w.out) + '</div>'
+      + days.map(function (d) {
+        return '<button class="dl ' + (isDone(d.n) ? 'done ' : '') + (d.n === cd ? 'cal' : '') + '" data-goto="' + d.n + '"><span class="dn">Day ' + d.n + '</span><span class="dt">' + esc(d.title) + '</span><span class="dm">' + esc(ymd(addDays(S.startDate, d.n - 1)).slice(5)) + ' &middot; ' + d.min + 'm</span></button>';
+      }).join('') + '</div></details>';
+  });
+  return h;
+}
+function viewTopics() {
+  var subs = ['All'], seen = {};
+  TOPICS.forEach(function (t) { if (!seen[t.subject]) { seen[t.subject] = 1; subs.push(t.subject); } });
+  var list = TOPICS.filter(function (t) {
+    if (subj !== 'All' && t.subject !== subj) return false;
+    if (imp !== 'All' && t.importance !== imp) return false;
+    if (q && (t.topic + ' ' + t.id + ' ' + t.module).toLowerCase().indexOf(q.toLowerCase()) < 0) return false;
+    return true;
+  });
+  var dayOf = {};
+  PLAN.forEach(function (d) { (d.topics || []).forEach(function (id) { if (!(id in dayOf)) dayOf[id] = d.n; }); });
+  var h = '<div class="subj">' + subs.map(function (s, i) { return '<button data-subj="' + i + '" class="' + (s === subj ? 'on' : '') + '">' + esc(s === 'All' ? 'All subjects' : s.split(' ').slice(0, 3).join(' ')) + '</button>'; }).join('') + '</div>'
+    + '<div class="flex" style="margin-bottom:10px"><input type="search" id="q" placeholder="Search topics" value="' + esc(q) + '" style="flex:1;min-width:160px"><select id="imp">' + ['All', 'Critical', 'High', 'Medium', 'Nice-to-have'].map(function (x) { return '<option' + (x === imp ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div>'
+    + '<div class="small muted" style="margin-bottom:6px">' + list.length + ' shown. Completing a day ticks its topics automatically; tick or untick here any time.</div>';
+  var lastMod = '';
+  list.forEach(function (t) {
+    if (t.module !== lastMod) { h += '<div class="mod">' + esc(t.module) + '</div>'; lastMod = t.module; }
+    var on = !!S.topics[t.id];
+    h += '<label class="row ' + (on ? 'done' : '') + '"><input type="checkbox" data-topic="' + esc(t.id) + '"' + (on ? ' checked' : '') + '><div><div class="t"><span class="pill ' + esc(t.importance) + '">' + esc(t.importance) + '</span>' + esc(t.topic) + '</div></div><div class="small muted">' + (dayOf[t.id] ? 'Day ' + dayOf[t.id] : '') + '</div></label>';
+  });
+  return h;
+}
+function viewProgress() {
+  var s = stats(), h = '<div class="grid">'
+    + '<div class="stat"><div class="n">' + s.done + '/' + CORE + '</div><div class="l">core days completed</div></div>'
+    + '<div class="stat"><div class="n">' + s.bonus + '/' + (PLAN.length - CORE) + '</div><div class="l">bonus days completed</div></div>'
+    + '<div class="stat"><div class="n">' + (s.mins / 60).toFixed(1) + '</div><div class="l">hours logged</div></div>'
+    + '<div class="stat"><div class="n">' + s.streak + '</div><div class="l">current streak (best run ' + s.best + ')</div></div>'
+    + '<div class="stat"><div class="n">' + s.td + '/' + TOPICS.length + '</div><div class="l">topics done</div></div>'
+    + '<div class="stat"><div class="n">' + s.crDone + '/' + s.cr + '</div><div class="l">Critical topics done</div></div>'
+    + '<div class="stat"><div class="n">' + s.car + '</div><div class="l">career items done</div></div>'
+    + '<div class="stat"><div class="n">' + s.prac + '</div><div class="l">interview drills logged</div></div></div>';
+  h += '<div class="card" style="margin-top:12px"><h3>182 core days (green done, amber logged but unfinished)</h3><div class="heat">';
+  for (var i = 1; i <= CORE; i++) {
+    var r = S.days[i] || {};
+    h += '<i class="' + (r.done ? 'd' : (r.mins ? 'm' : '')) + '" title="Day ' + i + '"></i>';
+  }
+  h += '</div></div>';
+  h += '<div class="card"><h3>Per week</h3>' + WEEKS.map(function (w) {
+    var days = PLAN.filter(function (d) { return d.week === w.w; }), dn = days.filter(function (d) { return isDone(d.n); }).length;
+    var m = days.reduce(function (a, d) { return a + (+(S.days[d.n] || {}).mins || 0); }, 0);
+    return '<div class="flex small" style="justify-content:space-between;border-top:1px solid var(--line);padding:4px 0"><span>W' + w.w + ' ' + esc(w.title) + '</span><span class="muted">' + dn + '/' + days.length + ' &middot; ' + (m / 60).toFixed(1) + ' h</span></div>';
+  }).join('') + '</div>';
+  var notes = Object.keys(S.days).map(Number).sort(function (a, b) { return b - a; }).filter(function (k) { return S.days[k].note; }).slice(0, 15);
+  h += '<div class="card"><h3>Recent notes</h3>' + (notes.length ? notes.map(function (k) { return '<div class="small" style="margin-bottom:8px"><b>Day ' + k + '</b>: ' + esc(S.days[k].note) + '</div>'; }).join('') : '<div class="small muted">No notes yet. Add one on any day.</div>') + '</div>';
+  return h;
+}
+var APPST = ['Idea', 'Applied', 'Screen', 'Interview', 'Offer', 'Rejected'];
+function viewCareer() {
+  var total = 0, got = 0;
+  CAREER.forEach(function (p) { p[1].forEach(function (it) { total++; if (S.car[it[0]]) got++; }); });
+  var h = '<div class="card"><h3>Career readiness: ' + got + '/' + total + '</h3><div class="small">Technical skill gets you the interview, but these get you noticed and through it. Start conversations and practice applications around month 4, and apply in volume in months 5 and 6. That timing is a judgement call, not a studied rule. Real junior forward deployed roles are scarce, so apply to bridge roles too (solutions, implementation, integration, applied AI).</div></div>';
+  h += '<div class="card"><h3>Interview practice log</h3><div class="small muted" style="margin-bottom:6px">Interview skills are learned by practising, not reading. The Sunday drills feed this log. Targets are suggestions.</div>' + PRAC.map(function (p) {
+    var c = S.prac[p[0]] || 0;
+    return '<div class="prac"><span class="pn small">' + esc(p[1]) + '</span><button class="btn" data-act="prac" data-k="' + p[0] + '" data-d="-1">-</button><span class="pc">' + c + '/' + p[2] + '</span><button class="btn" data-act="prac" data-k="' + p[0] + '" data-d="1">+</button></div>';
+  }).join('') + '</div>';
+  CAREER.forEach(function (p) {
+    h += '<div class="card"><h3>' + esc(p[0]) + '</h3>' + p[1].map(function (it) {
+      var on = !!S.car[it[0]];
+      return '<div class="item ' + (on ? 'done' : '') + '"><input type="checkbox" data-car="' + it[0] + '"' + (on ? ' checked' : '') + '><div class="tx">' + esc(it[1]) + '</div></div>';
+    }).join('') + '</div>';
+  });
+  h += '<div class="card"><h3>Application tracker (' + S.apps.length + ')</h3><div class="flex"><input class="sm" id="appco" placeholder="Company" maxlength="60" style="flex:1;min-width:110px"><input class="sm" id="approle" placeholder="Role" maxlength="80" style="flex:1;min-width:110px"><select class="sm" id="appst">' + APPST.map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select><button class="btn pri" data-act="app-add">Add</button></div>'
+    + (S.apps.length ? S.apps.map(function (a) {
+      return '<div class="app"><div><b>' + esc(a.co) + '</b> <span class="small muted">' + esc(a.role) + ' &middot; added ' + esc(a.at || '') + '</span></div><select class="sm" data-appst="' + esc(a.id) + '">' + APPST.map(function (x) { return '<option' + (x === a.st ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select><button class="btn" data-act="app-del" data-id="' + esc(a.id) + '" aria-label="Remove">&times;</button></div>';
+    }).join('') : '<div class="small muted" style="margin-top:8px">Nothing yet. Log every application and follow up after 7 days.</div>') + '</div>';
+  return h;
+}
+function viewSettings() {
+  return '<div class="card"><h3>3D background</h3><div class="small muted" style="margin-bottom:8px">Animated wireframe scenes behind each tab. Choose Still or Off if motion bothers you or your battery matters. Your browser\'s reduced-motion setting starts it on Still. This choice stays on this device.</div><select id="bgmode"><option value="on"' + (window.BG && BG.mode() === 'on' ? ' selected' : '') + '>On (animated)</option><option value="still"' + (window.BG && BG.mode() === 'still' ? ' selected' : '') + '>Still (one frame)</option><option value="off"' + (window.BG && BG.mode() === 'off' ? ' selected' : '') + '>Off</option></select></div>'
+    + '<div class="card"><h3>Start date</h3><div class="small muted" style="margin-bottom:8px">Day 1 falls on this date. The calendar and the ahead/behind indicator use it. Study days are one per calendar day, Sundays are reviews if you start on a Monday.</div><div class="flex"><input type="date" id="start" value="' + esc(S.startDate) + '"><button class="btn" data-act="start">Save</button><button class="btn" data-act="startToday">Start today</button></div></div>'
+    + '<div class="card"><h3>Sync</h3><div class="small" id="syncdesc">' + esc($('sync').textContent) + '. Progress is stored in your private per-account space, so it follows you across devices. It is also kept in this browser.</div></div>'
+    + '<div class="card"><h3>Backup</h3><div class="small muted" style="margin-bottom:8px">Downloads are blocked here, so copy the text, keep it somewhere safe, and paste it back to restore.</div><textarea id="bk" placeholder="Backup text appears here, or paste a backup to restore"></textarea><div class="flex" style="margin-top:8px"><button class="btn" data-act="export">Show backup</button><button class="btn" data-act="copy">Copy</button><button class="btn" data-act="import">Restore from pasted text</button></div><div class="small" id="bkmsg"></div></div>'
+    + '<div class="card"><h3>Reset</h3><div class="small muted" style="margin-bottom:8px">Erases all progress, notes and settings, here and in your account.</div><button class="btn danger" id="reset" data-act="reset">Reset everything</button></div>'
+    + '<div class="card"><h3>About the links</h3><div class="small muted">Reading links marked "link checked" were confirmed against the live Anthropic docs. Everything else was chosen from well-known sources but could not be machine-checked from where this plan was built, so if one is dead, use the "search the title" link and tell me.</div></div>';
+}
+function render() {
+  var m = $('main'), keep = document.activeElement && document.activeElement.id;
+  if (!PLAN.length) return;
+  renderHeader();
+  bgSync();
+  if (keep === 'q' || keep === 'mins' || keep === 'note' || keep === 'bk' || keep === 'start' || keep === 'wkrev' || keep === 'wkplan' || keep === 'appco' || keep === 'approle') return;
+  m.innerHTML = tab === 'today' ? viewToday() : tab === 'plan' ? viewPlan() : tab === 'topics' ? viewTopics() : tab === 'progress' ? viewProgress() : tab === 'career' ? viewCareer() : viewSettings();
+}
+function go(n) { viewDay = Math.max(1, Math.min(PLAN.length + 1, n)); tab = 'today'; render(); window.scrollTo(0, 0); }
+
+/* ---------- events ---------- */
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  var tb = t.closest('[data-tab]'); if (tb) { tab = tb.dataset.tab; render(); window.scrollTo(0, 0); return; }
+  var g = t.closest('[data-goto]'); if (g && !g.disabled) { e.preventDefault(); go(+g.dataset.goto); return; }
+  var sb = t.closest('[data-subj]');
+  if (sb) { var subs = ['All']; var seen = {}; TOPICS.forEach(function (x) { if (!seen[x.subject]) { seen[x.subject] = 1; subs.push(x.subject); } }); subj = subs[+sb.dataset.subj]; render(); return; }
+  if (t.closest('#mot') && window.BG) { var od = ['on', 'still', 'off']; BG.mode(od[(od.indexOf(BG.mode()) + 1) % 3]); setMot(); render(); return; }
+  var a = t.closest('[data-act]'); if (!a) return;
+  var act = a.dataset.act, n = +a.dataset.n;
+  if (act === 'rv-ok' || act === 'rv-bad') { var rv = dayRec(n); rv.rv = act === 'rv-ok' ? (rv.rv || 0) + 1 : 0; rv.rd = ymd(new Date()); touch(); return; }
+  if (act === 'prac') { var k = a.dataset.k, dd = +a.dataset.d; S.prac[k] = Math.max(0, (S.prac[k] || 0) + dd); touch(); return; }
+  if (act === 'app-add') {
+    var co = ($('appco').value || '').trim(); if (!co) return;
+    S.apps.unshift({ id: Date.now().toString(36), co: co, role: ($('approle').value || '').trim(), st: $('appst').value, at: ymd(new Date()) }); touch(); return;
+  }
+  if (act === 'app-del') { S.apps = S.apps.filter(function (x) { return x.id !== a.dataset.id; }); touch(); return; }
+  if (act === 'done') {
+    var r = dayRec(n); r.done = true; r.at = new Date().toISOString();
+    var mi = $('mins'); if (mi && mi.value) r.mins = Math.max(0, Math.min(600, +mi.value)); else if (!r.mins) r.mins = PLAN[n - 1].min;
+    var tk = $('tick'); if (!tk || tk.checked) topicsOfDay(PLAN[n - 1]).forEach(function (x) { S.topics[x.id] = true; });
+    touch();
+    var nu = nextUp(); if (nu <= CORE) { viewDay = nu; render(); window.scrollTo(0, 0); } else { viewDay = PLAN.length + 1; render(); window.scrollTo(0, 0); }
+  } else if (act === 'undone') { var r2 = dayRec(n); r2.done = false; delete r2.at; touch(); }
+  else if (act === 'start' || act === 'startToday') {
+    var v = act === 'startToday' ? ymd(new Date()) : $('start').value;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { S.startDate = v; touch(); }
+  } else if (act === 'export') { $('bk').value = JSON.stringify(clean()); $('bkmsg').textContent = 'Copy this text and keep it somewhere safe.'; }
+  else if (act === 'copy') {
+    var ta = $('bk'); if (!ta.value) ta.value = JSON.stringify(clean());
+    ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (x) {}
+    $('bkmsg').textContent = ok ? 'Copied.' : 'Select the text and copy it manually.';
+  } else if (act === 'import') {
+    try {
+      var o = JSON.parse($('bk').value); if (!o || typeof o !== 'object' || !o.days) throw 0;
+      S = inflate(o); S.u = Date.now(); saveLocal(); schedulePush(); render();
+      var mm = $('bkmsg'); if (mm) mm.textContent = 'Restored.';
+    } catch (x) { $('bkmsg').textContent = 'That text is not a valid backup.'; }
+  } else if (act === 'reset') {
+    if (!a.dataset.armed) { a.dataset.armed = '1'; a.textContent = 'Click again to confirm: erase everything'; setTimeout(function () { if (a.isConnected) { delete a.dataset.armed; a.textContent = 'Reset everything'; } }, 4000); return; }
+    S = newState(); S.u = Date.now(); saveLocal(); schedulePush(); render();
+  }
+});
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (t.dataset.step) {
+    var r = dayRec(+t.dataset.n); r.steps = r.steps || {}; r.steps[t.dataset.step] = t.checked; touch();
+  } else if (t.dataset.topic) { if (t.checked) S.topics[t.dataset.topic] = true; else delete S.topics[t.dataset.topic]; touch(); }
+  else if (t.id === 'imp') { imp = t.value; render(); }
+  else if (t.id === 'mins') { var rr = dayRec(viewDay); rr.mins = Math.max(0, Math.min(600, +t.value || 0)) || undefined; touch(true); }
+  else if (t.id === 'note') { dayRec(viewDay).note = t.value; touch(true); }
+  else if (t.id === 'wkrev' || t.id === 'wkplan') { var wk = PLAN[viewDay - 1].week; S.wk[wk] = S.wk[wk] || {}; S.wk[wk][t.id === 'wkrev' ? 'rev' : 'plan'] = t.value; touch(true); }
+  else if (t.dataset.car) { if (t.checked) S.car[t.dataset.car] = true; else delete S.car[t.dataset.car]; touch(); }
+  else if (t.dataset.appst) { S.apps.forEach(function (x) { if (x.id === t.dataset.appst) x.st = t.value; }); touch(); }
+  else if (t.id === 'bgmode' && window.BG) { BG.mode(t.value); setMot(); }
+});
+document.addEventListener('input', function (e) {
+  if (e.target.id === 'q') { q = e.target.value; var cur = e.target.selectionStart; var m = $('main'); m.innerHTML = viewTopics(); var el = $('q'); el.focus(); el.setSelectionRange(cur, cur); }
+});
+document.addEventListener('toggle', function (e) { var w = e.target && e.target.dataset && e.target.dataset.w; if (w) openWeeks[w] = e.target.open; }, true);
+
+/* ---------- boot ---------- */
+function fj(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
+loadLocal();
+Promise.all([fj('plan.json'), fj('weeks.json'), fj('topics.json')]).then(function (r) {
+  PLAN = r[0]; WEEKS = r[1]; TOPICS = r[2]; TOPICS.forEach(function (t) { TBYID[t.id] = t; });
+  var nu = nextUp(), cd = calDay();
+  viewDay = nu <= CORE ? nu : PLAN.length + 1;
+  setSync('local', 'Saved on this device only');
+  render(); initSync();
+}).catch(function (e) { $('main').innerHTML = '<p class="muted">Could not load the plan data (' + esc(e.message) + '). Reload the page.</p>'; });
+})();
+</script>
+</body>
+</html>

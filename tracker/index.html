@@ -7,8 +7,12 @@
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--muted:#6b6b66;--line:#e4e3de;--accent:#2f6f4f;--accent-soft:#e6f1ea;--crit:#b3261e;--high:#b35c0e;--med:#2f6fb3;--nice:#6f6f68;--warn:#fff4dd}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 0}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#f7f7f5 0%,#eaf0ec 100%) fixed;color:var(--ink)}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+.card,.row,.wk,.stat,.status{background:rgba(255,255,255,.87);backdrop-filter:blur(3px)}
+.status{background:rgba(230,241,234,.95)}.status.warn{background:rgba(255,244,221,.96)}
+header{position:sticky;top:0;z-index:5;background:rgba(247,247,245,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 16px 0}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 h1{font-size:18px;margin:0}
 .sync{font-size:12px;color:var(--muted);margin-left:auto}
@@ -74,12 +78,18 @@ input[type=search]{width:100%}
 .subj button{padding:5px 10px;border:1px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;font-size:13px}
 .subj button.on{border-color:var(--accent);background:var(--accent-soft)}
 .mod{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 6px}
+select.sm,input.sm{padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.prac{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.prac:first-of-type{border-top:0}.prac .pn{flex:1}.prac .pc{font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+.app{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.ph{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 4px}
+.mot{font-size:12px;padding:3px 10px}
 @media(max-width:560px){.heat{grid-template-columns:repeat(13,1fr)}}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1>FDE 6-month plan</h1><span class="sync" id="sync">starting…</span></div>
+  <div class="top"><h1>FDE 6-month plan</h1><span class="sync" id="sync">starting…</span><button class="btn mot" id="mot" type="button" aria-label="Toggle 3D background motion">3D: on</button></div>
   <div class="bar"><span id="bar" style="width:0"></span></div>
   <div class="sumline" id="sum"></div>
   <nav id="nav"></nav>
@@ -87,12 +97,283 @@ input[type=search]{width:100%}
 <main id="main"><p class="muted">Loading plan…</p></main>
 
 <script>
+/* 3D wireframe backgrounds, one scene per tab. Hand-written projection, no libraries. */
+(function () {
+'use strict';
+var PAL = { green: [47, 111, 79], blue: [47, 111, 179], amber: [200, 120, 20], purple: [120, 85, 175], red: [179, 38, 30], grey: [120, 125, 135] };
+var SUBJ = [PAL.green, PAL.blue, PAL.purple, PAL.amber, PAL.red];
+var cv = document.createElement('canvas');
+cv.id = 'bg'; cv.setAttribute('aria-hidden', 'true');
+document.body.insertBefore(cv, document.body.firstChild);
+var ctx = cv.getContext('2d'), W = 0, H = 0, F = 600;
+var mode = 'on';                       // on | still | off
+try { mode = localStorage.getItem('fde-bg') || 'on'; } catch (e) {}
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce && mode === 'on') mode = 'still';
+var mx = 0, my = 0, tmx = 0, tmy = 0, raf = 0, t0 = performance.now(), data = {}, name = 'today';
+var cur = null, prev = null, fade = 1;
+
+function resize() {
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  F = Math.min(W, H) * 0.95 + 160;
+  draw();
+}
+
+/* ---------- geometry helpers (all return arrays of [x1,y1,z1,x2,y2,z2]) ---------- */
+function box(cx, cy, cz, w, h, d) {
+  var x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - h / 2, y1 = cy + h / 2, z0 = cz - d / 2, z1 = cz + d / 2, L = [];
+  L.push([x0, y0, z0, x1, y0, z0], [x1, y0, z0, x1, y1, z0], [x1, y1, z0, x0, y1, z0], [x0, y1, z0, x0, y0, z0]);
+  L.push([x0, y0, z1, x1, y0, z1], [x1, y0, z1, x1, y1, z1], [x1, y1, z1, x0, y1, z1], [x0, y1, z1, x0, y0, z1]);
+  L.push([x0, y0, z0, x0, y0, z1], [x1, y0, z0, x1, y0, z1], [x1, y1, z0, x1, y1, z1], [x0, y1, z0, x0, y1, z1]);
+  return L;
+}
+function poly(pts, closed) {
+  var L = [];
+  for (var i = 0; i < pts.length - 1; i++) L.push([pts[i][0], pts[i][1], pts[i][2], pts[i + 1][0], pts[i + 1][1], pts[i + 1][2]]);
+  if (closed) L.push([pts[pts.length - 1][0], pts[pts.length - 1][1], pts[pts.length - 1][2], pts[0][0], pts[0][1], pts[0][2]]);
+  return L;
+}
+function circle(cx, cy, cz, r, n, plane) {
+  var p = [];
+  for (var i = 0; i < n; i++) {
+    var a = i / n * Math.PI * 2, c = Math.cos(a) * r, s = Math.sin(a) * r;
+    p.push(plane === 'xz' ? [cx + c, cy, cz + s] : [cx + c, cy + s, cz]);
+  }
+  return poly(p, true);
+}
+function seeded(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+function obj(o) { o.pos = o.pos || [0, 0, 0]; o.lines = o.lines || []; o.dots = o.dots || []; o.labels = o.labels || []; o.col = o.col || PAL.green; return o; }
+
+/* ---------- scenes ---------- */
+function sceneToday() {   // floating code windows and FDE keywords
+  var R = seeded(7), objs = [], i;
+  var spots = [[-7.4, 1.8, 1], [7.2, 2.2, -1], [-6.4, -2.6, -2], [7.6, -1.6, 2], [0.6, 3.8, -5], [-9.4, -0.4, -4], [4.4, -3.4, -4], [-3.2, 0.4, -9]];
+  spots.forEach(function (p, k) {
+    var L = [].concat(poly([[-1.6, -1, 0], [1.6, -1, 0], [1.6, 1, 0], [-1.6, 1, 0]], true), [[-1.6, 0.68, 0, 1.6, 0.68, 0]]);
+    var dots = [[-1.38, 0.84, 0, 0.05], [-1.2, 0.84, 0, 0.05], [-1.02, 0.84, 0, 0.05]];
+    for (i = 0; i < 6; i++) { var ind = (R() > 0.55 ? 0.3 : 0) - 1.35, len = 0.6 + R() * 1.7; L.push([ind, 0.4 - i * 0.24, 0, ind + len, 0.4 - i * 0.24, 0]); }
+    objs.push(obj({ pos: p, sway: [0.5, 0.25 + R() * 0.2, R() * 6], bob: [0.18, 0.4 + R() * 0.3, R() * 6], lines: L, dots: dots, col: [PAL.green, PAL.blue, PAL.purple][k % 3] }));
+  });
+  var words = ['API', 'RAG', 'MCP', 'SQL', 'eval', 'agent', 'deploy', 'JSON', 'git', '200 OK', '{ }', 'LLM', 'docker', 'prompt'];
+  words.forEach(function (w, k) {
+    var a = k / words.length * Math.PI * 2;
+    objs.push(obj({ pos: [Math.cos(a) * 9 * (0.75 + R() * 0.4), (R() - 0.5) * 6, Math.sin(a) * 5 - 2], bob: [0.3, 0.3 + R() * 0.3, R() * 6], labels: [[w, 0, 0, 0, 20 + R() * 8]], col: SUBJ[k % 5] }));
+  });
+  return { objs: objs, pitch: 0.12, yaw: 0, D: 11, drift: 0.12 };
+}
+function scenePlan() {    // a road of 26 week-blocks climbing away, flags at milestones
+  var objs = [], wd = data.weeks || [], cw = data.curWeek || 1, pts = [], i;
+  for (i = 0; i < 26; i++) {
+    var x = -9 + i * 0.72, y = -3.2 + i * 0.26, z = Math.sin(i * 0.45) * 1.4;
+    pts.push([x, y, z]);
+    var done = (wd[i] || 0) >= 7, part = (wd[i] || 0) > 0, col = done ? PAL.green : (i + 1 === cw ? PAL.amber : (part ? PAL.amber : PAL.blue));
+    var L = box(0, 0, 0, 0.6, 0.6, 0.6);
+    if (done) L = L.concat(box(0, 0, 0, 0.32, 0.32, 0.32));
+    objs.push(obj({ pos: [x, y, z], spin: 0.3, lines: L, col: col, labels: [[String(i + 1), 0, 0.7, 0, 15]],
+      dots: (i + 1 === cw) ? [[0, 0.95, 0, 0.1, 1]] : [] }));
+  }
+  objs.push(obj({ lines: poly(pts, false), col: PAL.grey }));
+  [5, 11, 17, 23].forEach(function (k) {
+    var p = pts[k];
+    objs.push(obj({ pos: [p[0], p[1] + 0.3, p[2]], lines: [[0, 0, 0, 0, 1.6, 0], [0, 1.6, 0, 0.8, 1.35, 0], [0.8, 1.35, 0, 0, 1.1, 0]], col: PAL.red }));
+  });
+  var e = pts[25];
+  objs.push(obj({ pos: [e[0], e[1] + 0.9, e[2]], spin: 0.9, bob: [0.12, 0.8, 0], col: PAL.amber,
+    lines: [[0, 1, 0, 0.7, 0, 0], [0, 1, 0, -0.7, 0, 0], [0, 1, 0, 0, 0, 0.7], [0, 1, 0, 0, 0, -0.7], [0.7, 0, 0, 0, 0, 0.7], [0, 0, 0.7, -0.7, 0, 0], [-0.7, 0, 0, 0, 0, -0.7], [0, 0, -0.7, 0.7, 0, 0], [0, -0.9, 0, 0.7, 0, 0], [0, -0.9, 0, -0.7, 0, 0], [0, -0.9, 0, 0, 0, 0.7], [0, -0.9, 0, 0, 0, -0.7]] }));
+  return { objs: objs, pitch: 0.12, yaw: -0.15, D: 12, drift: 0.08 };
+}
+function sceneTopics() {  // skill graph: every topic is a node, coloured by subject
+  var T = data.topics || [], done = data.topicsDone || {}, n = T.length || 120, objs = [], pts = [], i, j;
+  var R = seeded(11), lines = [], dots = [], rad = 4.6, ga = Math.PI * (3 - Math.sqrt(5));
+  for (i = 0; i < n; i++) {
+    var y = 1 - (i + 0.5) / n * 2, r = Math.sqrt(1 - y * y), th = i * ga;
+    pts.push([Math.cos(th) * r * rad, y * rad, Math.sin(th) * r * rad]);
+  }
+  for (i = 0; i < n; i++) {
+    var best = [];
+    for (j = 0; j < n; j++) if (j !== i) {
+      var dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1], dz = pts[i][2] - pts[j][2];
+      best.push([dx * dx + dy * dy + dz * dz, j]);
+    }
+    best.sort(function (a, b) { return a[0] - b[0]; });
+    for (j = 0; j < 2; j++) if (best[j][1] > i) lines.push([pts[i][0], pts[i][1], pts[i][2], pts[best[j][1]][0], pts[best[j][1]][1], pts[best[j][1]][2]]);
+  }
+  var subj = {}, sc = 0;
+  for (i = 0; i < n; i++) {
+    var t = T[i], k = 0;
+    if (t) { if (!(t.subject in subj)) subj[t.subject] = sc++; k = subj[t.subject]; }
+    dots.push([pts[i][0], pts[i][1], pts[i][2], (t && done[t.id]) ? 0.14 : 0.07, (t && done[t.id]) ? 1 : 0, k]);
+  }
+  objs.push(obj({ spin: 0.07, lines: lines, dots: dots, col: PAL.grey, perDotColor: true }));
+  objs.push(obj({ spin: -0.05, lines: circle(0, 0, 0, 6.2, 60, 'xz').concat(circle(0, 0, 0, 6.2, 60, 'xy')), col: PAL.blue }));
+  return { objs: objs, pitch: 0.2, yaw: 0, D: 12, drift: 0.05 };
+}
+function sceneProgress() { // isometric bar chart, one bar per week
+  var objs = [], wd = data.weeks || [], i, g = [];
+  for (i = -8; i <= 8; i++) { g.push([i, 0, -4, i, 0, 4], [-8, 0, i / 2, 8, 0, i / 2]); }
+  objs.push(obj({ pos: [0, -2, 0], lines: g, col: PAL.grey, spin: 0.06 }));
+  var bars = [];
+  for (i = 0; i < 26; i++) {
+    var c = i % 13, r = Math.floor(i / 13), done = wd[i] || 0, h = 0.25 + done * 0.5;
+    var col = done >= 7 ? PAL.green : done > 0 ? PAL.amber : PAL.blue;
+    bars.push({ l: box((c - 6) * 1.1, h / 2, (r - 0.5) * 1.8, 0.7, h, 0.7), c: col });
+  }
+  bars.forEach(function (b) { objs.push(obj({ pos: [0, -2, 0], lines: b.l, col: b.c, spin: 0.06 })); });
+  return { objs: objs, pitch: 0.5, yaw: -0.3, D: 12, drift: 0.08 };
+}
+function sceneSettings() { // server racks, cables, a cloud and packets in flight
+  var objs = [], racks = [-5, 0, 5], i, j;
+  racks.forEach(function (x, k) {
+    var L = box(0, 0, 0, 1.5, 3.2, 1.3), dots = [];
+    for (j = 0; j < 7; j++) { L.push([-0.65, 1.2 - j * 0.38, 0.66, 0.35, 1.2 - j * 0.38, 0.66]); dots.push([0.52, 1.2 - j * 0.38, 0.66, 0.05, 1, 0, j * 1.7 + k]); }
+    objs.push(obj({ pos: [x, -0.4, 0], sway: [0.2, 0.2, k], lines: L, dots: dots, col: [PAL.blue, PAL.green, PAL.purple][k] }));
+  });
+  var cab = [];
+  for (i = 0; i < racks.length - 1; i++) {
+    var p = [];
+    for (j = 0; j <= 16; j++) { var u = j / 16; p.push([racks[i] + 0.75 + (racks[i + 1] - racks[i] - 1.5) * u, -1.9 - Math.sin(u * Math.PI) * 0.9, 0.2]); }
+    cab = cab.concat(poly(p, false));
+  }
+  var cloud = [].concat(circle(-1.2, 4.3, 0, 1.0, 24), circle(0, 4.9, 0, 1.4, 24), circle(1.4, 4.4, 0, 1.1, 24), circle(0.1, 4, 0, 1.6, 24));
+  racks.forEach(function (x) { cloud.push([x, 1.2, 0, x * 0.35, 3.6, 0]); });
+  objs.push(obj({ lines: cab.concat(cloud), col: PAL.grey, sway: [0.15, 0.2, 0] }));
+  objs.push(obj({ sway: [0.15, 0.2, 0], col: PAL.amber, dyn: function (t) {
+    var d = [];
+    for (var a = 0; a < 2; a++) for (var q = 0; q < 3; q++) {
+      var u = ((t * 0.35 + q / 3) % 1), x = racks[a] + 0.75 + (racks[a + 1] - racks[a] - 1.5) * u;
+      d.push([x, -1.9 - Math.sin(u * Math.PI) * 0.9, 0.2, 0.09, 1, 0]);
+    }
+    return d;
+  } }));
+  return { objs: objs, pitch: 0.1, yaw: 0, D: 12, drift: 0.1 };
+}
+function sceneCareer() {   // briefcase, resume pages and a rising arrow
+  var objs = [], i;
+  var L = box(0, 0, 0, 3, 2, 1.1).concat(poly([[-0.5, 1, 0], [-0.5, 1.5, 0], [0.5, 1.5, 0], [0.5, 1, 0]], false), [[-1.5, 0.1, 0.56, 1.5, 0.1, 0.56], [-0.2, 0.1, 0.56, -0.2, -0.15, 0.56], [0.2, 0.1, 0.56, 0.2, -0.15, 0.56], [-0.2, -0.15, 0.56, 0.2, -0.15, 0.56]]);
+  objs.push(obj({ pos: [-6.6, -0.8, -3], sway: [0.5, 0.25, 0], bob: [0.15, 0.5, 0], lines: L, col: PAL.amber }));
+  for (i = 0; i < 3; i++) {
+    var P = poly([[-1, -1.4, 0], [1, -1.4, 0], [1, 1.4, 0], [-1, 1.4, 0]], true);
+    for (var k = 0; k < 8; k++) P.push([-0.75, 1 - k * 0.27, 0, (k % 3 === 0 ? 0.2 : 0.7), 1 - k * 0.27, 0]);
+    objs.push(obj({ pos: [6.2 + i * 0.8, 0.2 - i * 0.2, -i * 0.9], sway: [0.4, 0.3, i], bob: [0.12, 0.5, i * 2], lines: P, col: [PAL.blue, PAL.green, PAL.purple][i] }));
+  }
+  var path = [[-6, -3.6, -1], [-3, -2.8, -1.5], [0, -1.4, -2], [3, 0.2, -2.5], [6, 2.8, -3]];
+  var A = poly(path, false), e = path[4];
+  A.push([e[0], e[1], e[2], e[0] - 0.8, e[1] - 0.2, e[2]], [e[0], e[1], e[2], e[0] - 0.3, e[1] - 0.8, e[2]]);
+  objs.push(obj({ lines: A, col: PAL.green, bob: [0.1, 0.6, 0] }));
+  ['resume', 'GitHub', 'demo', 'offer'].forEach(function (w, k) { objs.push(obj({ pos: [-4.5 + k * 3, 3.2 - (k % 2) * 0.6, -3], bob: [0.2, 0.4, k], labels: [[w, 0, 0, 0, 22]], col: SUBJ[k] })); });
+  return { objs: objs, pitch: 0.1, yaw: 0, D: 11, drift: 0.1 };
+}
+var BUILD = { today: sceneToday, plan: scenePlan, topics: sceneTopics, progress: sceneProgress, settings: sceneSettings, career: sceneCareer };
+
+/* ---------- render ---------- */
+function fogA(dz, D) { var a = 1.25 - dz / (D * 2.2); return a < 0.1 ? 0.1 : a > 1 ? 1 : a; }
+function drawScene(sc, t, alpha) {
+  if (!sc || alpha <= 0.01) return;
+  var D = sc.D, yaw = sc.yaw + mx * 0.45 + Math.sin(t * sc.drift) * 0.35, pitch = sc.pitch + my * 0.22;
+  var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cxs = W / 2, cys = H / 2 + H * 0.03;
+  function proj(x, y, z, out) {   // camera yaw then pitch, camera sits at +D looking at origin
+    var x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, dz = D - z2;
+    if (dz < 0.6) return false;
+    var s = F / dz; out[0] = cxs + x1 * s; out[1] = cys - y1 * s; out[2] = s; out[3] = dz; return true;
+  }
+  ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+  var a = [0, 0, 0, 0], b = [0, 0, 0, 0];
+  sc.objs.forEach(function (o, oi) {
+    var ang = (o.spin ? o.spin * t : 0) + (o.sway ? Math.sin(t * o.sway[1] + o.sway[2]) * o.sway[0] : 0);
+    var co = Math.cos(ang), so = Math.sin(ang), bob = o.bob ? Math.sin(t * o.bob[1] + o.bob[2]) * o.bob[0] : 0;
+    function tr(x, y, z, out) { return proj(x * co + z * so + o.pos[0], y + o.pos[1] + bob, -x * so + z * co + o.pos[2], out); }
+    var c = o.col, i;
+    for (i = 0; i < o.lines.length; i++) {
+      var l = o.lines[i];
+      if (!tr(l[0], l[1], l[2], a) || !tr(l[3], l[4], l[5], b)) continue;
+      ctx.strokeStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (0.85 * fogA((a[3] + b[3]) / 2, D) * alpha).toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    var dots = o.dyn ? o.dyn(t) : o.dots;
+    for (i = 0; i < dots.length; i++) {
+      var d = dots[i]; if (!tr(d[0], d[1], d[2], a)) continue;
+      var cc = o.perDotColor ? SUBJ[(d[5] || 0) % 5] : c, fa = fogA(a[3], D) * alpha, rr = Math.max(1.2, d[3] * a[2]);
+      if (d[6] !== undefined) fa *= 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.2 + d[6]));
+      ctx.beginPath(); ctx.arc(a[0], a[1], rr, 0, 6.2832);
+      if (d[4]) { ctx.fillStyle = 'rgba(' + cc[0] + ',' + cc[1] + ',' + cc[2] + ',' + (0.9 * fa).toFixed(3) + ')'; ctx.fill(); }
+      else { ctx.strokeStyle = 'rgba(' + cc[0] + ',' + cc[1] + ',' + cc[2] + ',' + (0.8 * fa).toFixed(3) + ')'; ctx.stroke(); }
+    }
+    if (o.labels.length) {
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      o.labels.forEach(function (lb) {
+        if (!tr(lb[1], lb[2], lb[3], a)) return;
+        ctx.font = '600 ' + Math.round(lb[4] * a[2] / 60) + 'px ui-monospace,Menlo,Consolas,monospace';
+        ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (0.8 * fogA(a[3], D) * alpha).toFixed(3) + ')';
+        ctx.fillText(lb[0], a[0], a[1]);
+      });
+    }
+  });
+}
+function draw() {
+  if (mode === 'off') { ctx.clearRect(0, 0, W, H); return; }
+  var t = mode === 'still' ? 3 : (performance.now() - t0) / 1000;
+  ctx.clearRect(0, 0, W, H);
+  drawScene(prev, t, 1 - fade);
+  drawScene(cur, t, fade);
+}
+function loop() {
+  mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
+  if (fade < 1) { fade = Math.min(1, fade + 0.04); if (fade >= 1) prev = null; }
+  draw();
+  raf = requestAnimationFrame(loop);
+}
+function start() { cancelAnimationFrame(raf); raf = 0; if (mode === 'on' && !document.hidden) raf = requestAnimationFrame(loop); else draw(); }
+
+var BG = {
+  show: function (n) {
+    name = BUILD[n] ? n : 'today';
+    prev = cur; cur = BUILD[name](); fade = mode === 'on' ? 0 : 1; if (mode !== 'on') prev = null;
+    start();
+  },
+  setData: function (d) { data = d; },
+  refresh: function () { var keep = prev, f = fade; cur = BUILD[name](); prev = keep; fade = f; if (mode !== 'on') draw(); },
+  mode: function (m) { if (m === undefined) return mode; mode = m; try { localStorage.setItem('fde-bg', m); } catch (e) {} if (m === 'off') cv.style.display = 'none'; else cv.style.display = ''; start(); },
+  reduced: reduce
+};
+window.BG = BG;
+window.addEventListener('resize', resize);
+window.addEventListener('pointermove', function (e) { tmx = e.clientX / W - 0.5; tmy = e.clientY / H - 0.5; }, { passive: true });
+document.addEventListener('visibilitychange', start);
+if (mode === 'off') cv.style.display = 'none';
+resize();
+})();
+
+</script>
+<script>
 (function () {
 'use strict';
 var KEY = 'fde-plan-v2', OLD = 'junior-fde-tracker-v1';
 var DEFAULT_START = '2026-12-07';
 var PLAN = [], WEEKS = [], TOPICS = [], TBYID = {};
-var S = { v: 1, u: 0, startDate: DEFAULT_START, days: {}, topics: {} };
+function newState() { return { v: 1, u: 0, startDate: DEFAULT_START, days: {}, topics: {}, wk: {}, car: {}, apps: [], prac: {} }; }
+var S = newState();
+var GAPS = [1, 3, 7, 21, 45];
+var CORE = 182;   // days 183 and up are the optional bonus week
+var PRAC = [['decomp', 'Decomposition drills (talk through a vague customer problem)', 12], ['code', 'Timed coding, no AI tools, 45 min', 30], ['learn', 'Learning-interview drills (pick up an unfamiliar tool or language fast)', 6], ['behav', 'Behavioral stories rehearsed out loud', 8], ['mock', 'Full mock interviews with another person', 4]];
+var CAREER = [
+ ['Months 1 to 2 (days 1 to 60)', [['c1', 'GitHub profile README written, 3 repos pinned'], ['c2', 'Small commits with clear messages most days'], ['c3', 'Start a learning log you can later turn into write-ups']]],
+ ['Month 3 (days 61 to 90)', [['c4', 'One project deployed at a public URL'], ['c5', 'Its README is readable by a non-technical person: what it does, who it is for, how to run it'], ['c6', 'README has a "what broke and how I fixed it" section']]],
+ ['Month 4 (days 91 to 120)', [['c7', 'One-page resume, each bullet = action + tech + a number'], ['c8', 'LinkedIn updated to match the resume'], ['c9', '5 short conversations with people in forward deployed, solutions or implementation roles'], ['c10', 'Apply to 3 low-stakes roles for practice'], ['c11', 'Ask each company recruiter what the interview loop looks like (formats change)']]],
+ ['Month 5 (days 121 to 150)', [['c12', '3 to 5 minute demo video of your best project, with a working link'], ['c13', 'Case study write-up: problem, constraints, decisions, result'], ['c14', '6 behavioral stories ready (ambiguity, failure, ownership, customer, conflict, learning fast)'], ['c15', '2 full mock interviews with a person: one decomposition, one coding'], ['c16', 'Checked eligibility: graduation date, work authorization, travel willingness, background-check readiness'], ['c17', 'Written your own view on AI safety and responsible deployment (labs ask)']]],
+ ['Month 6 (days 151 to 182)', [['c18', 'Asked for 3 warm intros or referrals'], ['c19', 'If targeting Palantir, checked their Build to Apply route and submitted a demo'], ['c20', 'Applied in volume: forward deployed, solutions, implementation, integration, applied AI roles'], ['c21', 'Weekly application review: update the tracker, follow up after 7 days'], ['c22', 'Can defend the capstone under rapid follow-up questions']]]
+];
+var DRILLS = {
+ decomp: ['A regional farm co-op loses about 12% of its produce between farm and store. You have one day on site. Who do you talk to, what do you ask first, and what is the smallest thing you could build in a week?', 'Two hospital systems keep patient records in different formats and staff re-type data. Scope a first version and say how you would know it worked.', 'A logistics client says "our deliveries are late". Break the problem down, name the data you need, and pick the first metric.', 'A bank wants an AI assistant for call-centre staff. List the questions you would ask before choosing any model.', 'A city wants to cut emergency response times. Who are the users, what is the constraint, what is the MVP?', 'A manufacturer wants to predict machine failures but has data in five spreadsheets. Plan your first two weeks.', 'A retailer wants an agent that answers supplier emails. What can go wrong, and how do you contain it?', 'A school district wants to track student attendance across schools. Scope it to something you can ship in two weeks.', 'An energy company asks for "an AI dashboard". Role-play the first meeting: what do you ask?', 'A customer is unhappy that your pilot gave a wrong answer in front of their boss. What do you do in the next hour, day and week?', 'Estimate the value and risk of automating invoice processing for a company with 20 people in finance.', 'A government agency needs a data pipeline but cannot let data leave their network. Design the deployment.'],
+ code: ['Hash map: find two numbers that add to a target; then group anagrams.', 'Two pointers or sliding window: longest substring without repeating characters.', 'Sorting and intervals: merge overlapping intervals; meeting rooms.', 'Graph search: number of islands (BFS or DFS); shortest path in a grid.', 'Stack and parsing: valid parentheses; evaluate a simple expression.', 'Heap: top K frequent items; merge K sorted lists.', 'SQL: second highest salary per department using a window function; running totals.', 'Parse messy input: read a CSV with bad rows, clean it, aggregate by key, report errors.'],
+ learn: ['Pick a tool you have never used (jq, awk, DuckDB, or a small query language). Read only its quick-start for 10 minutes, then solve 3 tasks with it.', 'Take an open-source repo you have never seen. In 30 minutes find where one feature lives and explain how it works.', 'Read a short spec for a made-up mini query language, then write 3 queries in it with no help.', 'Debug a failing test in unfamiliar code: write down your hypotheses before changing anything.', 'Learn one new library from its docs in 20 minutes and use it to solve a small task.', 'Re-implement a small part of a tool you use daily, from its docs only.'],
+ behav: ['Tell me about a time you faced an unclear problem and had to decide what to do first.', 'Tell me about a project that failed or went badly. What did you change after?', 'Tell me about a time you explained something technical to a non-technical person.', 'Tell me about a time you owned something end to end.', 'Tell me about a disagreement and how it ended.', 'Tell me about something you taught yourself quickly and how.', 'Why forward deployed work, rather than a pure product team?', 'What is your view on deploying AI safely for customers?']
+};
+var DRILL_ORDER = ['decomp', 'code', 'learn', 'behav'];
+var DRILL_NAME = { decomp: 'Decomposition', code: 'Timed coding (no AI tools)', learn: 'Learning interview', behav: 'Behavioral' };
 var tab = 'today', viewDay = 1, subj = 'All', imp = 'All', q = '', openWeeks = {};
 var sync = { db: null, ref: null, state: 'local', saving: false, dirty: false, timer: null };
 
@@ -110,25 +391,31 @@ function dayRec(n) { return S.days[n] || (S.days[n] = {}); }
 
 /* ---------- persistence ---------- */
 function clean() {
-  var o = { v: 1, u: S.u, startDate: S.startDate, days: {}, topics: {} };
+  var o = { v: 1, u: S.u, startDate: S.startDate, days: {}, topics: {}, wk: {}, car: {}, apps: [], prac: {} };
   Object.keys(S.days).forEach(function (k) {
     var d = S.days[k], r = {};
     if (d.done) { r.done = 1; r.at = d.at; }
     if (d.mins) r.mins = d.mins;
     if (d.note) r.note = String(d.note).slice(0, 800);
+    if (d.rv) r.rv = d.rv;
+    if (d.rd) r.rd = d.rd;
     var st = Object.keys(d.steps || {}).filter(function (x) { return d.steps[x]; });
     if (st.length) r.steps = st.join(',');
     if (Object.keys(r).length) o.days[k] = r;
   });
   Object.keys(S.topics).forEach(function (k) { if (S.topics[k]) o.topics[k] = 1; });
+  Object.keys(S.wk || {}).forEach(function (k) { var w = S.wk[k]; if (w && (w.plan || w.rev)) o.wk[k] = { plan: String(w.plan || '').slice(0, 400), rev: String(w.rev || '').slice(0, 400) }; });
+  Object.keys(S.car || {}).forEach(function (k) { if (S.car[k]) o.car[k] = 1; });
+  (S.apps || []).slice(0, 80).forEach(function (a) { o.apps.push({ id: a.id, co: String(a.co || '').slice(0, 60), role: String(a.role || '').slice(0, 80), st: a.st, at: a.at }); });
+  Object.keys(S.prac || {}).forEach(function (k) { if (S.prac[k]) o.prac[k] = S.prac[k]; });
   return o;
 }
 function inflate(o) {
-  var s = { v: 1, u: +o.u || 0, startDate: o.startDate || DEFAULT_START, days: {}, topics: o.topics || {} };
+  var s = newState(); s.u = +o.u || 0; s.startDate = o.startDate || DEFAULT_START; s.topics = o.topics || {}; s.wk = o.wk || {}; s.car = o.car || {}; s.apps = o.apps || []; s.prac = o.prac || {};
   Object.keys(o.days || {}).forEach(function (k) {
     var d = o.days[k], steps = {};
     String(d.steps || '').split(',').forEach(function (x) { if (x) steps[x] = true; });
-    s.days[k] = { done: !!d.done, at: d.at, mins: d.mins, note: d.note, steps: steps };
+    s.days[k] = { done: !!d.done, at: d.at, mins: d.mins, note: d.note, steps: steps, rv: d.rv, rd: d.rd };
   });
   return s;
 }
@@ -192,22 +479,47 @@ function initSync() {
 
 /* ---------- derived ---------- */
 function calDay() { return dayDiff(S.startDate, ymd(new Date())) + 1; }
-function nextUp() { for (var i = 1; i <= PLAN.length; i++) if (!isDone(i)) return i; return PLAN.length + 1; }
+function nextUp() { for (var i = 1; i <= CORE; i++) if (!isDone(i)) return i; return CORE + 1; }
 function stats() {
-  var done = 0, mins = 0, streak = 0;
-  Object.keys(S.days).forEach(function (k) { var d = S.days[k]; if (d.done) done++; mins += +d.mins || 0; });
+  var done = 0, bonus = 0, mins = 0, streak = 0, w7 = 0, nowS = ymd(new Date());
+  Object.keys(S.days).forEach(function (k) { var d = S.days[k]; if (d.done) { if (+k > CORE) bonus++; else done++; if (d.at) { var ag = dayDiff(ymd(new Date(d.at)), nowS); if (ag >= 0 && ag < 7) w7++; } } mins += +d.mins || 0; });
   var cd = calDay(), best = 0, run = 0;
-  for (var i = 1; i <= PLAN.length; i++) { if (isDone(i)) { run++; if (run > best) best = run; } else run = 0; }
-  for (var j = Math.min(cd, PLAN.length); j >= 1; j--) { if (isDone(j)) streak++; else if (j === cd) continue; else break; }
+  for (var i = 1; i <= CORE; i++) { if (isDone(i)) { run++; if (run > best) best = run; } else run = 0; }
+  for (var j = Math.min(cd, CORE); j >= 1; j--) { if (isDone(j)) streak++; else if (j === cd) continue; else break; }
   var td = 0, cr = 0, crDone = 0;
   TOPICS.forEach(function (t) { var d = !!S.topics[t.id]; if (d) td++; if (t.importance === 'Critical') { cr++; if (d) crDone++; } });
-  return { done: done, mins: mins, streak: streak, best: best, td: td, cr: cr, crDone: crDone };
+  return { done: done, bonus: bonus, mins: mins, streak: streak, week7: w7, car: Object.keys(S.car || {}).length, prac: Object.keys(S.prac || {}).reduce(function (a, k) { return a + (S.prac[k] || 0); }, 0), best: best, td: td, cr: cr, crDone: crDone };
 }
 function topicsOfDay(d) { return (d.topics || []).map(function (id) { return TBYID[id]; }).filter(Boolean); }
 
+function dueReviews() {
+  var today = ymd(new Date()), out = [];
+  Object.keys(S.days).forEach(function (k) {
+    var d = S.days[k]; if (!d.done || !d.at) return;
+    var st = d.rv || 0; if (st >= GAPS.length) return;
+    var base = d.rd || ymd(new Date(d.at)), over = dayDiff(base, today) - GAPS[st];
+    if (over >= 0 && PLAN[+k - 1]) out.push({ n: +k, st: st, over: over });
+  });
+  out.sort(function (a, b) { return b.over - a.over; });
+  return out.slice(0, 3);
+}
+var bgSig = '', lastTab = '';
+function setMot() { if (window.BG) $('mot').textContent = '3D: ' + BG.mode(); }
+function bgSync() {
+  if (!window.BG) return;
+  var wd = [], w, nu = nextUp(), td = {};
+  for (w = 1; w <= 26; w++) { var c = 0; for (var i = 0; i < PLAN.length; i++) if (PLAN[i].week === w && isDone(PLAN[i].n)) c++; wd.push(c); }
+  TOPICS.forEach(function (t) { if (S.topics[t.id]) td[t.id] = 1; });
+  var sig = tab + '|' + wd.join('') + '|' + Object.keys(td).length;
+  BG.setData({ weeks: wd, curWeek: nu <= CORE ? PLAN[nu - 1].week : 26, topics: TOPICS, topicsDone: td });
+  if (tab !== lastTab) { BG.show(tab); lastTab = tab; bgSig = sig; }
+  else if (sig !== bgSig) { BG.refresh(); bgSig = sig; }
+  setMot();
+}
+
 /* ---------- views ---------- */
 function renderHeader() {
-  var s = stats(), n = PLAN.length || 182;
+  var s = stats(), n = CORE;
   $('bar').style.width = (s.done / n * 100) + '%';
   var cd = calDay(), nu = nextUp(), beh = '';
   if (cd < 1) beh = 'starts in ' + (1 - cd) + ' day' + (cd === 0 ? '' : 's');
@@ -215,8 +527,8 @@ function renderHeader() {
   else if (nu < Math.min(cd, n)) beh = '<b style="color:var(--high)">' + (Math.min(cd, n) - nu) + ' day(s) behind</b>';
   else if (nu > cd) beh = '<b style="color:var(--accent)">' + (nu - cd) + ' day(s) ahead</b>';
   else beh = '<b style="color:var(--accent)">on schedule</b>';
-  $('sum').innerHTML = '<span><b>' + s.done + '</b>/' + n + ' days</span><span><b>' + (s.mins / 60).toFixed(1) + '</b> h logged</span><span><b>' + s.td + '</b>/' + TOPICS.length + ' topics</span><span>streak <b>' + s.streak + '</b></span><span>' + beh + '</span>';
-  var tabs = [['today', 'Today'], ['plan', 'Plan'], ['topics', 'Topics'], ['progress', 'Progress'], ['settings', 'Settings']];
+  $('sum').innerHTML = '<span><b>' + s.done + '</b>/' + n + ' days</span><span><b>' + (s.mins / 60).toFixed(1) + '</b> h logged</span><span><b>' + s.td + '</b>/' + TOPICS.length + ' topics</span><span>last 7 days <b>' + Math.min(s.week7, 7) + '</b>/7</span><span>streak <b>' + s.streak + '</b></span><span>' + beh + '</span>';
+  var tabs = [['today', 'Today'], ['plan', 'Plan'], ['topics', 'Topics'], ['progress', 'Progress'], ['career', 'Career'], ['settings', 'Settings']];
   $('nav').innerHTML = tabs.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('');
 }
 function stepRow(key, n, html, plain) {
@@ -228,14 +540,22 @@ function viewToday() {
   var n = viewDay, nu = nextUp(), cd = calDay();
   if (n < 1) n = 1;
   if (n > PLAN.length) {
-    return '<div class="card"><h2>Plan complete</h2><p>All ' + PLAN.length + ' days are done. Use the Topics tab to check anything you want to revisit, then work the application plan from day 182.</p></div>';
+    return '<div class="card"><h2>Core plan complete</h2><p>All ' + CORE + ' core days are done' + (stats().bonus < PLAN.length - CORE ? '. The optional bonus week (days ' + (CORE + 1) + ' to ' + PLAN.length + ') still has days left: <a href="#" data-goto="' + (CORE + 1) + '">open Day ' + (CORE + 1) + '</a>' : '') + '. Use the Topics tab to revisit anything, and keep working the Career tab.</p></div>';
   }
   var d = PLAN[n - 1], rec = S.days[n] || {}, wk = WEEKS[d.week - 1] || {};
-  var dt = fmt(addDays(S.startDate, n - 1));
+  var dt = n > CORE ? 'Optional bonus' : fmt(addDays(S.startDate, n - 1));
   var h = '';
-  if (cd < 1) h += '<div class="status">Your plan starts ' + esc(fmt(parseYmd(S.startDate))) + '. You can read ahead, or change the start date in Settings.</div>';
-  else if (n === nu && cd >= 1) h += '<div class="status">Next up: <b>Day ' + n + '</b>' + (nu < cd ? ' (calendar says day ' + Math.min(cd, PLAN.length) + '; catch up one day at a time, do not double up).' : nu > cd ? ' You are ahead of the calendar.' : ' On schedule.') + '</div>';
+  if (n > CORE) h += '<div class="status">Bonus week: optional newer platform features. Do the days in any order and any time after week 14, or before you start applying. They never change your Next up day or your ahead/behind count.</div>';
+  else if (cd < 1) h += '<div class="status">Your plan starts ' + esc(fmt(parseYmd(S.startDate))) + '. You can read ahead, or change the start date in Settings.</div>';
+  else if (n === nu && cd >= 1) h += '<div class="status">Next up: <b>Day ' + n + '</b>' + (nu < cd ? ' (calendar says day ' + Math.min(cd, PLAN.length) + '; catch up one day at a time, do not double up. A missed day is fine: never miss twice).' : nu > cd ? ' You are ahead of the calendar.' : ' On schedule.') + '</div>';
   else if (n !== nu) h += '<div class="status warn">You are viewing Day ' + n + '. Your next unfinished day is <a href="#" data-goto="' + nu + '">Day ' + nu + '</a>.</div>';
+  var due = dueReviews();
+  if (due.length) {
+    h += '<div class="card"><h3>Review queue (about 10 minutes, closed book)</h3><div class="small muted">Answer each from memory first, in your head or on paper. Then be honest about how it went. Honest "fuzzy" answers make the schedule work.</div>' + due.map(function (r) {
+      var pd = PLAN[r.n - 1];
+      return '<div style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><b>Day ' + r.n + ': ' + esc(pd.title) + '</b>' + pd.check.slice(0, 2).map(function (qq) { return '<div class="small">&bull; ' + esc(qq) + '</div>'; }).join('') + '<div class="flex" style="margin-top:6px"><button class="btn" data-act="rv-ok" data-n="' + r.n + '">Recalled it</button><button class="btn" data-act="rv-bad" data-n="' + r.n + '">Fuzzy, repeat sooner</button></div></div>';
+    }).join('') + '</div>';
+  }
   h += '<div class="dayhead"><button class="btn" data-goto="' + (n - 1) + '"' + (n <= 1 ? ' disabled' : '') + '>&larr;</button><h2>Day ' + n + ': ' + esc(d.title) + '</h2><button class="btn" data-goto="' + (n + 1) + '"' + (n >= PLAN.length ? ' disabled' : '') + '>&rarr;</button></div>';
   h += '<div class="small muted" style="margin-bottom:10px">' + esc(dt) + ' &middot; Week ' + d.week + ': ' + esc(wk.title || '') + ' &middot; about ' + d.min + ' min' + (d.dow === 6 ? ' &middot; Sunday review' : '') + (rec.done ? ' &middot; <span class="pill ok">done</span>' : '') + '</div>';
 
@@ -256,6 +576,16 @@ function viewToday() {
   if (d.stretch) h += '<div class="card"><h3>Stretch (optional)</h3><div class="small">' + esc(d.stretch) + '</div></div>';
   if (d.out) h += '<div class="card"><h3>Deliverable</h3><div>' + esc(d.out) + '</div></div>';
 
+  if (d.dow === 6) {
+    var qs = PLAN.filter(function (x) { return x.week === d.week && x.dow < 6 && x.check && x.check.length; });
+    h += '<div class="card"><h3>Mixed quiz from this week (closed book)</h3><div class="small muted" style="margin-bottom:4px">Mixing topics together is harder than reviewing one at a time, and it sticks better. Answer out loud before you look anything up.</div>' + qs.map(function (x, i) { return stepRow('q' + i, n, '<span class="muted small">Day ' + x.n + ':</span> ' + esc(x.check[0])); }).join('') + '</div>';
+    var wr = S.wk[d.week] || {};
+    h += '<div class="card"><h3>Weekly review and next week\'s plan</h3><label class="small">What went well, what to change<textarea id="wkrev" maxlength="400">' + esc(wr.rev || '') + '</textarea></label><label class="small" style="display:block;margin-top:8px">If-then plan for next week. Example: "If I sit down after dinner, then I open the tracker and do the next day before anything else."<textarea id="wkplan" maxlength="400">' + esc(wr.plan || '') + '</textarea></label></div>';
+    if (d.week >= 8) {
+      var ty = DRILL_ORDER[d.week % 4], bank = DRILLS[ty], hint = { decomp: 'Talk out loud, no code. Ask 5 clarifying questions, name the user and the goal, break it into parts, pick an MVP, say how you will measure success.', code: 'Set a 45 minute timer, no AI tools. Explain your approach before coding, then test edge cases.', learn: 'Set a 30 minute timer. Write down what you understood before you change anything.', behav: 'Answer in 2 minutes: situation, task, action, result. Record yourself and listen back.' }[ty];
+      h += '<div class="card"><h3>Interview drill: ' + DRILL_NAME[ty] + ' (optional, 30 to 45 min)</h3><div>' + esc(bank[(d.week * 5) % bank.length]) + '</div><div class="small muted" style="margin:6px 0">' + esc(hint) + '</div><button class="btn" data-act="prac" data-k="' + ty + '" data-d="1">Log one drill done</button> <span class="small muted">Logged so far: ' + (S.prac[ty] || 0) + '</span></div>';
+    }
+  }
   h += '<div class="card"><h3>Log</h3><div class="flex"><label class="small">Minutes spent <input type="number" id="mins" min="0" max="600" step="5" style="width:90px" value="' + esc(rec.mins || '') + '" placeholder="' + d.min + '"></label></div>'
     + '<label class="small" style="display:block;margin-top:8px">Notes: what clicked, what confused you, a question to look up<textarea id="note" maxlength="800">' + esc(rec.note || '') + '</textarea></label>'
     + '<div class="flex" style="margin-top:10px">'
@@ -266,12 +596,12 @@ function viewToday() {
   return h;
 }
 function viewPlan() {
-  var cd = calDay(), h = '<p class="small muted">26 weeks, 6 study days and 1 review day each week. Tap a week to open it, then tap a day to open it in the Today tab. Green bar = today on your calendar.</p>';
+  var cd = calDay(), h = '<p class="small muted">26 core weeks, 6 study days and 1 review day each, plus an optional bonus week 27 of newer platform features. Tap a week to open it, then tap a day to open it in the Today tab. Green bar = today on your calendar.</p>';
   WEEKS.forEach(function (w) {
     var days = PLAN.filter(function (d) { return d.week === w.w; });
     var dn = days.filter(function (d) { return isDone(d.n); }).length;
     var isOpen = openWeeks[w.w] !== undefined ? openWeeks[w.w] : (cd >= days[0].n && cd <= days[days.length - 1].n);
-    h += '<details class="wk" data-w="' + w.w + '"' + (isOpen ? ' open' : '') + '><summary><span class="pill ' + (dn === days.length ? 'ok' : 'no') + '">W' + w.w + '</span><span class="wt"><b>' + esc(w.title) + '</b></span><span class="wc">' + dn + '/' + days.length + '</span></summary><div class="body"><div class="goal">' + esc(w.goal) + '<br><b>Output:</b> ' + esc(w.out) + '</div>'
+    h += '<details class="wk" data-w="' + w.w + '"' + (isOpen ? ' open' : '') + '><summary><span class="pill ' + (dn === days.length ? 'ok' : 'no') + '">' + (w.w > 26 ? 'Bonus' : 'W' + w.w) + '</span><span class="wt"><b>' + esc(w.title) + '</b></span><span class="wc">' + dn + '/' + days.length + '</span></summary><div class="body"><div class="goal">' + esc(w.goal) + '<br><b>Output:</b> ' + esc(w.out) + '</div>'
       + days.map(function (d) {
         return '<button class="dl ' + (isDone(d.n) ? 'done ' : '') + (d.n === cd ? 'cal' : '') + '" data-goto="' + d.n + '"><span class="dn">Day ' + d.n + '</span><span class="dt">' + esc(d.title) + '</span><span class="dm">' + esc(ymd(addDays(S.startDate, d.n - 1)).slice(5)) + ' &middot; ' + d.min + 'm</span></button>';
       }).join('') + '</div></details>';
@@ -302,13 +632,16 @@ function viewTopics() {
 }
 function viewProgress() {
   var s = stats(), h = '<div class="grid">'
-    + '<div class="stat"><div class="n">' + s.done + '/' + PLAN.length + '</div><div class="l">days completed</div></div>'
+    + '<div class="stat"><div class="n">' + s.done + '/' + CORE + '</div><div class="l">core days completed</div></div>'
+    + '<div class="stat"><div class="n">' + s.bonus + '/' + (PLAN.length - CORE) + '</div><div class="l">bonus days completed</div></div>'
     + '<div class="stat"><div class="n">' + (s.mins / 60).toFixed(1) + '</div><div class="l">hours logged</div></div>'
     + '<div class="stat"><div class="n">' + s.streak + '</div><div class="l">current streak (best run ' + s.best + ')</div></div>'
     + '<div class="stat"><div class="n">' + s.td + '/' + TOPICS.length + '</div><div class="l">topics done</div></div>'
-    + '<div class="stat"><div class="n">' + s.crDone + '/' + s.cr + '</div><div class="l">Critical topics done</div></div></div>';
-  h += '<div class="card" style="margin-top:12px"><h3>182 days (green done, amber logged but unfinished)</h3><div class="heat">';
-  for (var i = 1; i <= PLAN.length; i++) {
+    + '<div class="stat"><div class="n">' + s.crDone + '/' + s.cr + '</div><div class="l">Critical topics done</div></div>'
+    + '<div class="stat"><div class="n">' + s.car + '</div><div class="l">career items done</div></div>'
+    + '<div class="stat"><div class="n">' + s.prac + '</div><div class="l">interview drills logged</div></div></div>';
+  h += '<div class="card" style="margin-top:12px"><h3>182 core days (green done, amber logged but unfinished)</h3><div class="heat">';
+  for (var i = 1; i <= CORE; i++) {
     var r = S.days[i] || {};
     h += '<i class="' + (r.done ? 'd' : (r.mins ? 'm' : '')) + '" title="Day ' + i + '"></i>';
   }
@@ -322,8 +655,30 @@ function viewProgress() {
   h += '<div class="card"><h3>Recent notes</h3>' + (notes.length ? notes.map(function (k) { return '<div class="small" style="margin-bottom:8px"><b>Day ' + k + '</b>: ' + esc(S.days[k].note) + '</div>'; }).join('') : '<div class="small muted">No notes yet. Add one on any day.</div>') + '</div>';
   return h;
 }
+var APPST = ['Idea', 'Applied', 'Screen', 'Interview', 'Offer', 'Rejected'];
+function viewCareer() {
+  var total = 0, got = 0;
+  CAREER.forEach(function (p) { p[1].forEach(function (it) { total++; if (S.car[it[0]]) got++; }); });
+  var h = '<div class="card"><h3>Career readiness: ' + got + '/' + total + '</h3><div class="small">Technical skill gets you the interview, but these get you noticed and through it. Start conversations and practice applications around month 4, and apply in volume in months 5 and 6. That timing is a judgement call, not a studied rule. Real junior forward deployed roles are scarce, so apply to bridge roles too (solutions, implementation, integration, applied AI).</div></div>';
+  h += '<div class="card"><h3>Interview practice log</h3><div class="small muted" style="margin-bottom:6px">Interview skills are learned by practising, not reading. The Sunday drills feed this log. Targets are suggestions.</div>' + PRAC.map(function (p) {
+    var c = S.prac[p[0]] || 0;
+    return '<div class="prac"><span class="pn small">' + esc(p[1]) + '</span><button class="btn" data-act="prac" data-k="' + p[0] + '" data-d="-1">-</button><span class="pc">' + c + '/' + p[2] + '</span><button class="btn" data-act="prac" data-k="' + p[0] + '" data-d="1">+</button></div>';
+  }).join('') + '</div>';
+  CAREER.forEach(function (p) {
+    h += '<div class="card"><h3>' + esc(p[0]) + '</h3>' + p[1].map(function (it) {
+      var on = !!S.car[it[0]];
+      return '<div class="item ' + (on ? 'done' : '') + '"><input type="checkbox" data-car="' + it[0] + '"' + (on ? ' checked' : '') + '><div class="tx">' + esc(it[1]) + '</div></div>';
+    }).join('') + '</div>';
+  });
+  h += '<div class="card"><h3>Application tracker (' + S.apps.length + ')</h3><div class="flex"><input class="sm" id="appco" placeholder="Company" maxlength="60" style="flex:1;min-width:110px"><input class="sm" id="approle" placeholder="Role" maxlength="80" style="flex:1;min-width:110px"><select class="sm" id="appst">' + APPST.map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select><button class="btn pri" data-act="app-add">Add</button></div>'
+    + (S.apps.length ? S.apps.map(function (a) {
+      return '<div class="app"><div><b>' + esc(a.co) + '</b> <span class="small muted">' + esc(a.role) + ' &middot; added ' + esc(a.at || '') + '</span></div><select class="sm" data-appst="' + esc(a.id) + '">' + APPST.map(function (x) { return '<option' + (x === a.st ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select><button class="btn" data-act="app-del" data-id="' + esc(a.id) + '" aria-label="Remove">&times;</button></div>';
+    }).join('') : '<div class="small muted" style="margin-top:8px">Nothing yet. Log every application and follow up after 7 days.</div>') + '</div>';
+  return h;
+}
 function viewSettings() {
-  return '<div class="card"><h3>Start date</h3><div class="small muted" style="margin-bottom:8px">Day 1 falls on this date. The calendar and the ahead/behind indicator use it. Study days are one per calendar day, Sundays are reviews if you start on a Monday.</div><div class="flex"><input type="date" id="start" value="' + esc(S.startDate) + '"><button class="btn" data-act="start">Save</button><button class="btn" data-act="startToday">Start today</button></div></div>'
+  return '<div class="card"><h3>3D background</h3><div class="small muted" style="margin-bottom:8px">Animated wireframe scenes behind each tab. Choose Still or Off if motion bothers you or your battery matters. Your browser\'s reduced-motion setting starts it on Still. This choice stays on this device.</div><select id="bgmode"><option value="on"' + (window.BG && BG.mode() === 'on' ? ' selected' : '') + '>On (animated)</option><option value="still"' + (window.BG && BG.mode() === 'still' ? ' selected' : '') + '>Still (one frame)</option><option value="off"' + (window.BG && BG.mode() === 'off' ? ' selected' : '') + '>Off</option></select></div>'
+    + '<div class="card"><h3>Start date</h3><div class="small muted" style="margin-bottom:8px">Day 1 falls on this date. The calendar and the ahead/behind indicator use it. Study days are one per calendar day, Sundays are reviews if you start on a Monday.</div><div class="flex"><input type="date" id="start" value="' + esc(S.startDate) + '"><button class="btn" data-act="start">Save</button><button class="btn" data-act="startToday">Start today</button></div></div>'
     + '<div class="card"><h3>Sync</h3><div class="small" id="syncdesc">' + esc($('sync').textContent) + '. Progress is stored in your private per-account space, so it follows you across devices. It is also kept in this browser.</div></div>'
     + '<div class="card"><h3>Backup</h3><div class="small muted" style="margin-bottom:8px">Downloads are blocked here, so copy the text, keep it somewhere safe, and paste it back to restore.</div><textarea id="bk" placeholder="Backup text appears here, or paste a backup to restore"></textarea><div class="flex" style="margin-top:8px"><button class="btn" data-act="export">Show backup</button><button class="btn" data-act="copy">Copy</button><button class="btn" data-act="import">Restore from pasted text</button></div><div class="small" id="bkmsg"></div></div>'
     + '<div class="card"><h3>Reset</h3><div class="small muted" style="margin-bottom:8px">Erases all progress, notes and settings, here and in your account.</div><button class="btn danger" id="reset" data-act="reset">Reset everything</button></div>'
@@ -333,8 +688,9 @@ function render() {
   var m = $('main'), keep = document.activeElement && document.activeElement.id;
   if (!PLAN.length) return;
   renderHeader();
-  if (keep === 'q' || keep === 'mins' || keep === 'note' || keep === 'bk' || keep === 'start') return;
-  m.innerHTML = tab === 'today' ? viewToday() : tab === 'plan' ? viewPlan() : tab === 'topics' ? viewTopics() : tab === 'progress' ? viewProgress() : viewSettings();
+  bgSync();
+  if (keep === 'q' || keep === 'mins' || keep === 'note' || keep === 'bk' || keep === 'start' || keep === 'wkrev' || keep === 'wkplan' || keep === 'appco' || keep === 'approle') return;
+  m.innerHTML = tab === 'today' ? viewToday() : tab === 'plan' ? viewPlan() : tab === 'topics' ? viewTopics() : tab === 'progress' ? viewProgress() : tab === 'career' ? viewCareer() : viewSettings();
 }
 function go(n) { viewDay = Math.max(1, Math.min(PLAN.length + 1, n)); tab = 'today'; render(); window.scrollTo(0, 0); }
 
@@ -345,14 +701,22 @@ document.addEventListener('click', function (e) {
   var g = t.closest('[data-goto]'); if (g && !g.disabled) { e.preventDefault(); go(+g.dataset.goto); return; }
   var sb = t.closest('[data-subj]');
   if (sb) { var subs = ['All']; var seen = {}; TOPICS.forEach(function (x) { if (!seen[x.subject]) { seen[x.subject] = 1; subs.push(x.subject); } }); subj = subs[+sb.dataset.subj]; render(); return; }
+  if (t.closest('#mot') && window.BG) { var od = ['on', 'still', 'off']; BG.mode(od[(od.indexOf(BG.mode()) + 1) % 3]); setMot(); render(); return; }
   var a = t.closest('[data-act]'); if (!a) return;
   var act = a.dataset.act, n = +a.dataset.n;
+  if (act === 'rv-ok' || act === 'rv-bad') { var rv = dayRec(n); rv.rv = act === 'rv-ok' ? (rv.rv || 0) + 1 : 0; rv.rd = ymd(new Date()); touch(); return; }
+  if (act === 'prac') { var k = a.dataset.k, dd = +a.dataset.d; S.prac[k] = Math.max(0, (S.prac[k] || 0) + dd); touch(); return; }
+  if (act === 'app-add') {
+    var co = ($('appco').value || '').trim(); if (!co) return;
+    S.apps.unshift({ id: Date.now().toString(36), co: co, role: ($('approle').value || '').trim(), st: $('appst').value, at: ymd(new Date()) }); touch(); return;
+  }
+  if (act === 'app-del') { S.apps = S.apps.filter(function (x) { return x.id !== a.dataset.id; }); touch(); return; }
   if (act === 'done') {
     var r = dayRec(n); r.done = true; r.at = new Date().toISOString();
     var mi = $('mins'); if (mi && mi.value) r.mins = Math.max(0, Math.min(600, +mi.value)); else if (!r.mins) r.mins = PLAN[n - 1].min;
     var tk = $('tick'); if (!tk || tk.checked) topicsOfDay(PLAN[n - 1]).forEach(function (x) { S.topics[x.id] = true; });
     touch();
-    var nu = nextUp(); if (nu <= PLAN.length) { viewDay = nu; render(); window.scrollTo(0, 0); }
+    var nu = nextUp(); if (nu <= CORE) { viewDay = nu; render(); window.scrollTo(0, 0); } else { viewDay = PLAN.length + 1; render(); window.scrollTo(0, 0); }
   } else if (act === 'undone') { var r2 = dayRec(n); r2.done = false; delete r2.at; touch(); }
   else if (act === 'start' || act === 'startToday') {
     var v = act === 'startToday' ? ymd(new Date()) : $('start').value;
@@ -371,7 +735,7 @@ document.addEventListener('click', function (e) {
     } catch (x) { $('bkmsg').textContent = 'That text is not a valid backup.'; }
   } else if (act === 'reset') {
     if (!a.dataset.armed) { a.dataset.armed = '1'; a.textContent = 'Click again to confirm: erase everything'; setTimeout(function () { if (a.isConnected) { delete a.dataset.armed; a.textContent = 'Reset everything'; } }, 4000); return; }
-    S = { v: 1, u: Date.now(), startDate: DEFAULT_START, days: {}, topics: {} }; saveLocal(); schedulePush(); render();
+    S = newState(); S.u = Date.now(); saveLocal(); schedulePush(); render();
   }
 });
 document.addEventListener('change', function (e) {
@@ -382,6 +746,10 @@ document.addEventListener('change', function (e) {
   else if (t.id === 'imp') { imp = t.value; render(); }
   else if (t.id === 'mins') { var rr = dayRec(viewDay); rr.mins = Math.max(0, Math.min(600, +t.value || 0)) || undefined; touch(true); }
   else if (t.id === 'note') { dayRec(viewDay).note = t.value; touch(true); }
+  else if (t.id === 'wkrev' || t.id === 'wkplan') { var wk = PLAN[viewDay - 1].week; S.wk[wk] = S.wk[wk] || {}; S.wk[wk][t.id === 'wkrev' ? 'rev' : 'plan'] = t.value; touch(true); }
+  else if (t.dataset.car) { if (t.checked) S.car[t.dataset.car] = true; else delete S.car[t.dataset.car]; touch(); }
+  else if (t.dataset.appst) { S.apps.forEach(function (x) { if (x.id === t.dataset.appst) x.st = t.value; }); touch(); }
+  else if (t.id === 'bgmode' && window.BG) { BG.mode(t.value); setMot(); }
 });
 document.addEventListener('input', function (e) {
   if (e.target.id === 'q') { q = e.target.value; var cur = e.target.selectionStart; var m = $('main'); m.innerHTML = viewTopics(); var el = $('q'); el.focus(); el.setSelectionRange(cur, cur); }
@@ -394,7 +762,7 @@ loadLocal();
 Promise.all([fj('plan.json'), fj('weeks.json'), fj('topics.json')]).then(function (r) {
   PLAN = r[0]; WEEKS = r[1]; TOPICS = r[2]; TOPICS.forEach(function (t) { TBYID[t.id] = t; });
   var nu = nextUp(), cd = calDay();
-  viewDay = nu <= PLAN.length ? nu : PLAN.length + 1;
+  viewDay = nu <= CORE ? nu : PLAN.length + 1;
   setSync('local', 'Saved on this device only');
   render(); initSync();
 }).catch(function (e) { $('main').innerHTML = '<p class="muted">Could not load the plan data (' + esc(e.message) + '). Reload the page.</p>'; });

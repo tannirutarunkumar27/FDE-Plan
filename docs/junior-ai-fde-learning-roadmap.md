@@ -1,6 +1,8 @@
 > **Open the live tracker (daily plan, progress, notes): [https://claude.ai/artifact/Xgo6sfkMCmaqfPirQzvULA](https://claude.ai/artifact/Xgo6sfkMCmaqfPirQzvULA)**
 > Source of the tracker page: [`tracker/`](../tracker/index.html)
 
+> **Update after the gap check:** the topic list grew from 167 to 189, and an optional bonus week (days 183 to 189) was added. See [`fde-plan-gap-check.md`](fde-plan-gap-check.md). Counts in the older sections below still say 167.
+
 # Learn integration first, then ship agents
 
 ## 1. Executive summary

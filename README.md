@@ -1,21 +1,22 @@
 # FDE-Plan: Junior AI Forward Deployed Engineer, 6-month plan
 
-A 182-day (26-week) plan, 1 to 2 hours a day, to prepare for a junior Forward Deployed Engineer role with a focus on AI and agentic AI.
+A 182-day (26-week) core plan plus an optional 7-day bonus week, 1 to 2 hours a day, to prepare for a junior Forward Deployed Engineer role with a focus on AI and agentic AI.
 
 ## Open the tracker
 
 **[Live tracker: daily plan, progress, streak, notes](https://claude.ai/artifact/Xgo6sfkMCmaqfPirQzvULA)**
 
-It opens on your next unfinished day. Each day lists what to read (with links), steps to do, a worked example, check questions, an optional stretch and a deliverable. Progress is saved to your Claude account and in the browser. Open it while signed in to claude.ai.
+It opens on your next unfinished day. Animated 3D wireframe backgrounds sit behind each tab (toggle On, Still or Off in the header). Each day lists what to read (with links), steps to do, a worked example, check questions, an optional stretch and a deliverable. Progress is saved to your Claude account and in the browser. Open it while signed in to claude.ai.
 
 ## What is in this repo
 
 | Path | What it is |
 |---|---|
 | [`docs/junior-ai-fde-learning-roadmap.md`](docs/junior-ai-fde-learning-roadmap.md) | The full report: the role, 5 subjects, 167 topics with importance levels, a capstone project per subject, and the verification findings |
-| [`docs/roadmap_topics.json`](docs/roadmap_topics.json) | The 167 topics as data |
+| [`docs/fde-plan-gap-check.md`](docs/fde-plan-gap-check.md) | Gap check of the plan: what was missing or outdated, what was fixed, what is still open |
+| [`docs/roadmap_topics.json`](docs/roadmap_topics.json) | The 189 topics as data |
 | [`docs/research-notes/`](docs/research-notes) | Research notes behind the report |
-| [`tracker/`](tracker) | Source of the tracker page: `index.html` plus `plan.json` (182 days), `weeks.json` and `topics.json` |
+| [`tracker/`](tracker) | The published tracker page: `index.html` plus `plan.json` (189 days), `weeks.json` and `topics.json`. `tracker/src/` holds the editable source (`index.src.html`, `bg.js`) and `build_site.py`, which inlines `bg.js` into `index.html` |
 
 ## The plan at a glance
 
@@ -28,8 +29,16 @@ It opens on your next unfinished day. Each day lists what to read (with links), 
 | 21 | Advanced AI and TypeScript/React |
 | 22 to 25 | "Harvest Desk" capstone project |
 | 26 | Portfolio, interviews and application strategy |
+| 27 (bonus, optional) | Newer Claude platform features: Agent SDK, skills, tool search, citations, budgets, compliance, agent evals, managed agents |
+
+## What the tracker does
+
+- Day view with reading links, steps, worked example, check questions, minutes and notes.
+- Spaced review queue (1, 3, 7, 21 and 45 days), a Sunday mixed quiz, a weekly if-then plan, and interview drills from week 8.
+- Career tab: 22-item checklist, interview practice log and an application tracker.
+- Progress saves to your Claude account when signed in, and always in the browser.
 
 ## Honest notes
 
 - Anthropic's forward-deployed engineer postings mostly ask for 4+ years of experience and OpenAI's for 5+. The realistic junior routes are Palantir's new-grad and intern track and bridge roles (solutions, implementation or integration engineer). Week 26 covers this.
-- Of 363 reading links, 89 were machine-verified. The rest could not be checked from the build environment, so any may be stale. The tracker gives a "search the title" fallback for those.
+- Of 393 reading links, 119 were machine-verified. The rest could not be checked from the build environment, so any may be stale. The tracker gives a "search the title" fallback for those.

@@ -154,5 +154,11 @@
 "title": "Capstone M5-M6, portfolio and interviews",
 "goal": "Package your proof of work and practice the interviews.",
 "out": "Case study, demo video, mock interviews, application plan."
+},
+{
+"w": 27,
+"title": "Bonus week: latest Claude platform features",
+"goal": "Cover the newer platform features that interviews and clients now ask about. Optional: do it any time after week 14, or before you start applying. It does not block your Next up day.",
+"out": "Skill, cost guards, red-team results, agent eval report, text-to-SQL design."
 }
 ]
