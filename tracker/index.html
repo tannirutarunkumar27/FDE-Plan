@@ -357,6 +357,24 @@ var PLAN = [], WEEKS = [], TOPICS = [], TBYID = {};
 function newState() { return { v: 1, u: 0, startDate: DEFAULT_START, days: {}, topics: {}, wk: {}, car: {}, apps: [], prac: {} }; }
 var S = newState();
 var GAPS = [1, 3, 7, 21, 45];
+var EXTRAS = [];
+var vlang = 'all'; try { vlang = localStorage.getItem('fde-vlang') || 'all'; } catch (e) {}
+function ytOk(u) { return /^https:\/\/(www\.youtube\.com|youtu\.be)\//.test(u); }
+function vidCard(d) {
+  var all = d.vid || []; if (!all.length) return '';
+  var list = all.filter(function (x) { return vlang === 'all' || (vlang === 'en' ? x.lg === 'en' : String(x.lg).indexOf('te') === 0); });
+  var h = '<div class="card"><h3>Watch (optional, ' + list.length + ')</h3>';
+  if (!list.length) return h + '<div class="small muted">No ' + (vlang === 'te' ? 'Telugu' : 'English') + ' video found for this day. Change the video language in Settings to see the others.</div></div>';
+  h += list.map(function (x) {
+    var badge = '<span class="pill ' + (String(x.lg).indexOf('te') === 0 ? 'Medium' : 'no') + '">' + (String(x.lg).indexOf('te') === 0 ? 'తెలుగు' : 'English') + '</span>';
+    var chk = x.v === 1 ? '<span class="pill ok" title="Title and length were returned by a YouTube lookup">title checked</span>' : x.v === 2 ? '<span class="pill ok" title="A lookup confirmed this is a public video. The title and channel come from search results">video exists</span>' : '<span class="small muted">seen in search, not opened</span>';
+    if (x.old) chk += ' <span class="pill High" title="The research flagged this as possibly out of date. Check the docs for current details">may be dated</span>';
+    if (x.pl) chk += ' <span class="pill no">playlist</span>';
+    var link = ytOk(x.u) ? '<a class="readlink" target="_blank" rel="noopener noreferrer" href="' + esc(x.u) + '">' + esc(x.t) + '</a>' : '<span>' + esc(x.t) + '</span>';
+    return '<div class="item"><span>&#9654;</span><div class="tx">' + badge + link + ' ' + chk + '<div class="small muted">' + esc(x.ch || '') + (x.len ? ' &middot; ' + esc(x.len) : '') + (x.w ? ' &middot; ' + esc(x.w) : '') + '</div> <a class="small" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=' + encodeURIComponent((x.t || '') + ' ' + (x.ch || '')) + '">not working? search YouTube</a></div></div>';
+  }).join('') + '</div>';
+  return h;
+}
 var CORE = 182;   // days 183 and up are the optional bonus week
 var PRAC = [['decomp', 'Decomposition drills (talk through a vague customer problem)', 12], ['code', 'Timed coding, no AI tools, 45 min', 30], ['learn', 'Learning-interview drills (pick up an unfamiliar tool or language fast)', 6], ['behav', 'Behavioral stories rehearsed out loud', 8], ['mock', 'Full mock interviews with another person', 4]];
 var CAREER = [
@@ -570,6 +588,7 @@ function viewToday() {
       : '<a class="small" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=' + encodeURIComponent(r.t) + '">not auto-checked: search the title</a>';
     return stepRow('r' + i, n, '<a class="readlink" target="_blank" rel="noopener noreferrer" href="' + esc(safeUrl(r.u)) + '">' + esc(r.t) + '</a> ' + badge + '<div class="small muted">' + esc(r.w) + '</div>');
   }).join('') + '</div>';
+  h += vidCard(d);
   h += '<div class="card"><h3>2. Do (' + d.do.length + ' steps)</h3>' + d.do.map(function (x, i) { return stepRow('d' + i, n, esc(x)); }).join('') + '</div>';
   if (d.ex) h += '<div class="card"><h3>Worked example</h3><pre>' + esc(d.ex) + '</pre></div>';
   h += '<div class="card"><h3>3. Check yourself (answer out loud or in your notes)</h3>' + d.check.map(function (x, i) { return stepRow('c' + i, n, esc(x)); }).join('') + '</div>';
@@ -670,6 +689,16 @@ function viewCareer() {
       return '<div class="item ' + (on ? 'done' : '') + '"><input type="checkbox" data-car="' + it[0] + '"' + (on ? ' checked' : '') + '><div class="tx">' + esc(it[1]) + '</div></div>';
     }).join('') + '</div>';
   });
+  if (EXTRAS.length) {
+    var groups = {}, order = [];
+    EXTRAS.forEach(function (x) { if (!groups[x.topic]) { groups[x.topic] = []; order.push(x.topic); } groups[x.topic].push(x); });
+    h += '<div class="card"><h3>Role and interview videos (' + EXTRAS.length + ')</h3><div class="small muted" style="margin-bottom:6px">Optional. Interview-prep channels often sell courses and disagree on details, so treat these as one view and confirm formats with each recruiter.</div>' + order.map(function (g) {
+      return '<div class="ph">' + esc(g) + '</div>' + groups[g].map(function (x) {
+        var chk = x.v === 1 ? '<span class="pill ok">title checked</span>' : x.v === 2 ? '<span class="pill ok">video exists</span>' : '<span class="small muted">seen in search, not opened</span>';
+        return '<div class="item"><span>&#9654;</span><div class="tx">' + (ytOk(x.u) ? '<a class="readlink" target="_blank" rel="noopener noreferrer" href="' + esc(x.u) + '">' + esc(x.t) + '</a>' : esc(x.t)) + ' ' + chk + (x.old ? ' <span class="pill High">may be dated</span>' : '') + '<div class="small muted">' + esc(x.ch || '') + (x.len ? ' &middot; ' + esc(x.len) : '') + (x.w ? ' &middot; ' + esc(x.w) : '') + '</div></div></div>';
+      }).join('');
+    }).join('') + '</div>';
+  }
   h += '<div class="card"><h3>Application tracker (' + S.apps.length + ')</h3><div class="flex"><input class="sm" id="appco" placeholder="Company" maxlength="60" style="flex:1;min-width:110px"><input class="sm" id="approle" placeholder="Role" maxlength="80" style="flex:1;min-width:110px"><select class="sm" id="appst">' + APPST.map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select><button class="btn pri" data-act="app-add">Add</button></div>'
     + (S.apps.length ? S.apps.map(function (a) {
       return '<div class="app"><div><b>' + esc(a.co) + '</b> <span class="small muted">' + esc(a.role) + ' &middot; added ' + esc(a.at || '') + '</span></div><select class="sm" data-appst="' + esc(a.id) + '">' + APPST.map(function (x) { return '<option' + (x === a.st ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select><button class="btn" data-act="app-del" data-id="' + esc(a.id) + '" aria-label="Remove">&times;</button></div>';
@@ -677,7 +706,8 @@ function viewCareer() {
   return h;
 }
 function viewSettings() {
-  return '<div class="card"><h3>3D background</h3><div class="small muted" style="margin-bottom:8px">Animated wireframe scenes behind each tab. Choose Still or Off if motion bothers you or your battery matters. Your browser\'s reduced-motion setting starts it on Still. This choice stays on this device.</div><select id="bgmode"><option value="on"' + (window.BG && BG.mode() === 'on' ? ' selected' : '') + '>On (animated)</option><option value="still"' + (window.BG && BG.mode() === 'still' ? ' selected' : '') + '>Still (one frame)</option><option value="off"' + (window.BG && BG.mode() === 'off' ? ' selected' : '') + '>Off</option></select></div>'
+  return '<div class="card"><h3>Video language</h3><div class="small muted" style="margin-bottom:8px">Each day can list YouTube videos in English and in Telugu. Show everything, or only one language. This choice stays on this device.</div><select id="vlang"><option value="all"' + (vlang === 'all' ? ' selected' : '') + '>English and Telugu</option><option value="en"' + (vlang === 'en' ? ' selected' : '') + '>English only</option><option value="te"' + (vlang === 'te' ? ' selected' : '') + '>Telugu only</option></select></div>'
+    + '<div class="card"><h3>3D background</h3><div class="small muted" style="margin-bottom:8px">Animated wireframe scenes behind each tab. Choose Still or Off if motion bothers you or your battery matters. Your browser\'s reduced-motion setting starts it on Still. This choice stays on this device.</div><select id="bgmode"><option value="on"' + (window.BG && BG.mode() === 'on' ? ' selected' : '') + '>On (animated)</option><option value="still"' + (window.BG && BG.mode() === 'still' ? ' selected' : '') + '>Still (one frame)</option><option value="off"' + (window.BG && BG.mode() === 'off' ? ' selected' : '') + '>Off</option></select></div>'
     + '<div class="card"><h3>Start date</h3><div class="small muted" style="margin-bottom:8px">Day 1 falls on this date. The calendar and the ahead/behind indicator use it. Study days are one per calendar day, Sundays are reviews if you start on a Monday.</div><div class="flex"><input type="date" id="start" value="' + esc(S.startDate) + '"><button class="btn" data-act="start">Save</button><button class="btn" data-act="startToday">Start today</button></div></div>'
     + '<div class="card"><h3>Sync</h3><div class="small" id="syncdesc">' + esc($('sync').textContent) + '. Progress is stored in your private per-account space, so it follows you across devices. It is also kept in this browser.</div></div>'
     + '<div class="card"><h3>Backup</h3><div class="small muted" style="margin-bottom:8px">Downloads are blocked here, so copy the text, keep it somewhere safe, and paste it back to restore.</div><textarea id="bk" placeholder="Backup text appears here, or paste a backup to restore"></textarea><div class="flex" style="margin-top:8px"><button class="btn" data-act="export">Show backup</button><button class="btn" data-act="copy">Copy</button><button class="btn" data-act="import">Restore from pasted text</button></div><div class="small" id="bkmsg"></div></div>'
@@ -749,6 +779,7 @@ document.addEventListener('change', function (e) {
   else if (t.id === 'wkrev' || t.id === 'wkplan') { var wk = PLAN[viewDay - 1].week; S.wk[wk] = S.wk[wk] || {}; S.wk[wk][t.id === 'wkrev' ? 'rev' : 'plan'] = t.value; touch(true); }
   else if (t.dataset.car) { if (t.checked) S.car[t.dataset.car] = true; else delete S.car[t.dataset.car]; touch(); }
   else if (t.dataset.appst) { S.apps.forEach(function (x) { if (x.id === t.dataset.appst) x.st = t.value; }); touch(); }
+  else if (t.id === 'vlang') { vlang = t.value; try { localStorage.setItem('fde-vlang', vlang); } catch (e) {} render(); }
   else if (t.id === 'bgmode' && window.BG) { BG.mode(t.value); setMot(); }
 });
 document.addEventListener('input', function (e) {
@@ -759,8 +790,8 @@ document.addEventListener('toggle', function (e) { var w = e.target && e.target.
 /* ---------- boot ---------- */
 function fj(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
 loadLocal();
-Promise.all([fj('plan.json'), fj('weeks.json'), fj('topics.json')]).then(function (r) {
-  PLAN = r[0]; WEEKS = r[1]; TOPICS = r[2]; TOPICS.forEach(function (t) { TBYID[t.id] = t; });
+Promise.all([fj('plan.json'), fj('weeks.json'), fj('topics.json'), fj('extras.json').catch(function () { return []; })]).then(function (r) {
+  PLAN = r[0]; WEEKS = r[1]; TOPICS = r[2]; EXTRAS = r[3] || []; TOPICS.forEach(function (t) { TBYID[t.id] = t; });
   var nu = nextUp(), cd = calDay();
   viewDay = nu <= CORE ? nu : PLAN.length + 1;
   setSync('local', 'Saved on this device only');

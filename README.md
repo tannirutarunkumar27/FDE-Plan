@@ -14,6 +14,7 @@ It opens on your next unfinished day. Animated 3D wireframe backgrounds sit behi
 |---|---|
 | [`docs/junior-ai-fde-learning-roadmap.md`](docs/junior-ai-fde-learning-roadmap.md) | The full report: the role, 5 subjects, 167 topics with importance levels, a capstone project per subject, and the verification findings |
 | [`docs/fde-plan-gap-check.md`](docs/fde-plan-gap-check.md) | Gap check of the plan: what was missing or outdated, what was fixed, what is still open |
+| [`docs/youtube-video-links.md`](docs/youtube-video-links.md) | YouTube videos in English and Telugu per phase of the plan, with how far each link was verified and the coverage gaps |
 | [`docs/roadmap_topics.json`](docs/roadmap_topics.json) | The 189 topics as data |
 | [`docs/research-notes/`](docs/research-notes) | Research notes behind the report |
 | [`tracker/`](tracker) | The published tracker page: `index.html` plus `plan.json` (189 days), `weeks.json` and `topics.json`. `tracker/src/` holds the editable source (`index.src.html`, `bg.js`) and `build_site.py`, which inlines `bg.js` into `index.html` |
@@ -36,6 +37,7 @@ It opens on your next unfinished day. Animated 3D wireframe backgrounds sit behi
 - Day view with reading links, steps, worked example, check questions, minutes and notes.
 - Spaced review queue (1, 3, 7, 21 and 45 days), a Sunday mixed quiz, a weekly if-then plan, and interview drills from week 8.
 - Career tab: 22-item checklist, interview practice log and an application tracker.
+- A "Watch" card on 151 of 189 days with English and Telugu YouTube videos (filter by language in Settings), plus role and interview videos on the Career tab. Most links were seen in search results only, not opened, so spot-check before relying on one.
 - Progress saves to your Claude account when signed in, and always in the browser.
 
 ## Honest notes

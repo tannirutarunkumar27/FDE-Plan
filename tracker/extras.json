@@ -1,0 +1,353 @@
+[
+{
+"topic": "What a forward deployed engineer does",
+"t": "Forward Deployed Engineering 101 - Kevin Bai, Anthropic, ex Palantir & Rippling Founding FDE",
+"u": "https://www.youtube.com/watch?v=KwhgfwOSToQ",
+"ch": "AI Engineer",
+"lg": "en",
+"len": "",
+"w": "Best practitioner source found. Speaker background (Anthropic Applied AI, ex-Palantir, Rippling founding FDE) is confirm",
+"v": 2
+},
+{
+"topic": "What a forward deployed engineer does",
+"t": "The Role of The Forward Deployed Engineer with Tom McLaughlin, FDE at The OpenAI Deployment Company",
+"u": "https://www.youtube.com/watch?v=ekp8g63fPKo",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "OpenAI-side view from a working FDE (per title).",
+"v": 0
+},
+{
+"topic": "What a forward deployed engineer does",
+"t": "The Dirty Secret of Forward Deployed Engineering - Natalie Meurer, Sierra",
+"u": "https://www.youtube.com/watch?v=Byv311hdoHE",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Candid practitioner view of the downsides.",
+"v": 0
+},
+{
+"topic": "What a forward deployed engineer does",
+"t": "The Role of a Forward Deployed Software Engineer",
+"u": "https://www.youtube.com/watch?v=5OYy_UtINo4",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Possible official Palantir explainer. Confirm the channel before labelling it official.",
+"v": 0
+},
+{
+"topic": "What a forward deployed engineer does",
+"t": "The AI Adoption Playbook Bob McGrew on Forward Deployed Engineer 2",
+"u": "https://www.youtube.com/watch?v=8W5sEIqUrIg",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Ex-OpenAI exec's view on the FDE model (name from title).",
+"v": 0
+},
+{
+"topic": "What a forward deployed engineer does",
+"t": "Colin Jarvis",
+"u": "https://www.youtube.com/watch?v=cBD7_R-Cizg",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Search summary says Colin Jarvis is Head of Forward Deployed Engineering at OpenAI. That claim is from a search summary ",
+"v": 0
+},
+{
+"topic": "Palantir decomposition interview",
+"t": "How to Pass the Palantir Forward Deployed Engineer Interview in 2026 (Insider Guide)",
+"u": "https://www.youtube.com/watch?v=NYPP6kFuL8U",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Role-specific. Likely coaching-funnel flavour.",
+"v": 0
+},
+{
+"topic": "Palantir decomposition interview",
+"t": "Palantir Deployment Strategist Interview: Full Process & Tips",
+"u": "https://www.youtube.com/watch?v=qCX9pI49qIs",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Lists an \"Open-Ended Decomposition\" round. It is the Deployment Strategist track, not FDSE.",
+"v": 0
+},
+{
+"topic": "Palantir decomposition interview",
+"t": "Problem Decomposition",
+"u": "https://www.youtube.com/watch?v=ekJzogpS-94",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Title only. I do not know whether it is about Palantir or general problem solving.",
+"v": 0
+},
+{
+"topic": "Palantir decomposition interview",
+"t": "Mock Interview: Forward Deployed Engineer",
+"u": "https://www.youtube.com/watch?v=glg3wx4jtLU",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Practice material (a mock with about 20 scenarios per search summary).",
+"v": 0
+},
+{
+"topic": "Customer discovery and requirements",
+"t": "#16 How to do customer interviews? | Rob Fitzpatrick, author of \"The Mom Test\"",
+"u": "https://www.youtube.com/watch?v=OBac5a8rDbY",
+"ch": "",
+"lg": "en",
+"len": "about 20 min (eChai listing)",
+"w": "Core method.",
+"v": 0
+},
+{
+"topic": "Customer discovery and requirements",
+"t": "Eric Migicovsky - How to Talk to Users",
+"u": "https://www.youtube.com/watch?v=MT4Ig2uqjTc",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "YC lecture.",
+"v": 0
+},
+{
+"topic": "Customer discovery and requirements",
+"t": "Lecture 16 - How to Run a User Interview (Emmett Shear)",
+"u": "https://www.youtube.com/watch?v=qAws7eXItMk",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Classic user-interview lecture.",
+"v": 0
+},
+{
+"topic": "Customer discovery and requirements",
+"t": "How to Gather Requirements as a Business Analyst",
+"u": "https://www.youtube.com/watch?v=uAHeTzmc_2g",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Business-analyst angle; quality unchecked. Other results were generic.",
+"v": 0
+},
+{
+"topic": "Explaining technical limits to non-technical people",
+"t": "How to Explain Technical Concepts to Non-Technical Stakeholders",
+"u": "https://www.youtube.com/watch?v=6Fx2dDs4qdU",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Direct title match.",
+"v": 0
+},
+{
+"topic": "Explaining technical limits to non-technical people",
+"t": "Explaining Complex Technical Concepts to Non-Technical Audiences - My Approach",
+"u": "https://www.youtube.com/watch?v=9ZSSxDYt5R8",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Analogies and framing.",
+"v": 0
+},
+{
+"topic": "Explaining technical limits to non-technical people",
+"t": "3 Ways to Get Better at Presenting Technical Info to Nontechnical Audiences",
+"u": "https://www.youtube.com/watch?v=7HQrHv2ro9M",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Short tips. No Jeff Su video on this topic turned up.",
+"v": 0
+},
+{
+"topic": "System design basics",
+"t": "System Design Interview Prep for Beginners (Full Course)",
+"u": "https://www.youtube.com/watch?v=oz5c88cO5P8",
+"ch": "",
+"lg": "en",
+"len": "likely long (called a full cou",
+"w": "Beginner full course. Check length.",
+"v": 0
+},
+{
+"topic": "System design basics",
+"t": "Beginner System Design Interview: Design Bitly w/ a Ex-Meta Staff Engineer",
+"u": "https://www.youtube.com/watch?v=iUU4O1sWtJA",
+"ch": "Hello Interview",
+"lg": "en",
+"len": "",
+"w": "One worked example with a clear procedure. Vendor with paid content.",
+"v": 0
+},
+{
+"topic": "System design basics",
+"t": "System Design Walkthroughs (playlist)",
+"u": "https://www.youtube.com/playlist?list=PL5q3E8eRUieWtYLmRU3z94-vGRcwKr9tM",
+"ch": "",
+"lg": "en",
+"len": "multi-video",
+"w": "Walkthrough series. Channel unknown.",
+"v": 0
+},
+{
+"topic": "System design basics",
+"t": "System Design Interview Basics",
+"u": "https://www.youtube.com/watch?v=Q_2SsxKAJ5U",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Procedure and red flags per search summary.",
+"v": 0
+},
+{
+"topic": "Behavioral interviews (STAR)",
+"t": "STAR METHOD INTERVIEW QUESTIONS & ANSWERS!",
+"u": "https://www.youtube.com/watch?v=sduvSv-yFFQ",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Generic STAR. Coaching-channel marketing style.",
+"v": 0
+},
+{
+"topic": "Behavioral interviews (STAR)",
+"t": "STAR Interview Technique - Top 10 Behavioral Questions",
+"u": "https://www.youtube.com/watch?v=WSbN-0swDgM",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Generic.",
+"v": 0
+},
+{
+"topic": "Behavioral interviews (STAR)",
+"t": "Answering Behavioral Interview Questions in 2026 - STAR-L Method",
+"u": "https://www.youtube.com/watch?v=MyjAbHyBgNg",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Variant adding an \"L\". I could not confirm what L stands for.",
+"v": 0
+},
+{
+"topic": "Resume",
+"t": "How to Write a Resume For Software Engineering Roles!",
+"u": "https://www.youtube.com/watch?v=i43Wr35UYNU",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "SWE-specific.",
+"v": 0
+},
+{
+"topic": "Resume",
+"t": "the resume that got me a software engineering job",
+"u": "https://www.youtube.com/watch?v=4JWtRYlQJo8",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Personal-experience style.",
+"v": 0
+},
+{
+"topic": "Resume",
+"t": "How to make a Dev resume that actually gets you hired",
+"u": "https://www.youtube.com/watch?v=fD0E57QYSPk",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Dev-focused.",
+"v": 0
+},
+{
+"topic": "GitHub portfolio and README",
+"t": "Create a Pro Github Profile README for landing a job",
+"u": "https://www.youtube.com/watch?v=OoncKvcfs0M",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Profile README for job hunting.",
+"v": 0
+},
+{
+"topic": "GitHub portfolio and README",
+"t": "GitHub Profile Readme",
+"u": "https://www.youtube.com/watch?v=KhGWbt1dAKQ",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Basics. Many results are generator-tool tutorials. Repo-level README guidance: none found.",
+"v": 0
+},
+{
+"topic": "Recording a product demo",
+"t": "How to Create a Clear, Engaging Product Demo",
+"u": "https://www.youtube.com/watch?v=ppQox2EMXkA",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Structure.",
+"v": 0
+},
+{
+"topic": "Recording a product demo",
+"t": "How to make a SaaS product demo video",
+"u": "https://www.youtube.com/watch?v=Edj_zj4U_9s",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Search summary says most results in this genre promote editing tools.",
+"v": 0
+},
+{
+"topic": "Evaluating and negotiating a first offer",
+"t": "42 Minutes of $10m Salary Negotiation Advice (From A Sr. Director In Tech)",
+"u": "https://www.youtube.com/watch?v=5pNZw92CCAo",
+"ch": "",
+"lg": "en",
+"len": "42 min (from title)",
+"w": "Long but fits the study window. Title is clickbait-style.",
+"v": 0
+},
+{
+"topic": "Evaluating and negotiating a first offer",
+"t": "How to Negotiate a Big Tech Offer as a Software Engineer - with @RahulPandeyrkp",
+"u": "https://www.youtube.com/watch?v=cbngWLr7BC4",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Big-tech focus; less relevant to a first offer at a small or startup employer.",
+"v": 0
+},
+{
+"topic": "Evaluating and negotiating a first offer",
+"t": "First Salary Negotiation Tips: Get Paid What You Deserve!",
+"u": "https://www.youtube.com/watch?v=x8-Vw1zy6NA",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Entry-level framing.",
+"v": 0
+},
+{
+"topic": "Evaluating and negotiating a first offer",
+"t": "How To Negotiate Your Salary as a Software Engineer (in 2020)",
+"u": "https://www.youtube.com/watch?v=vGZaeJpO8-c",
+"ch": "",
+"lg": "en",
+"len": "",
+"w": "Dated (2020). Market figures will be stale.",
+"v": 0,
+"old": 1
+}
+]
