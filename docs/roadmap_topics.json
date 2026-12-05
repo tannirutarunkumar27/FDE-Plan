@@ -1,0 +1,1505 @@
+[
+  {
+    "id": "A1",
+    "subject": "Python and software engineering foundations",
+    "module": "A1. Shell and Python setup",
+    "topic": "Command line and Linux basics: navigation, pipes, grep and find, permissions, processes, SSH",
+    "importance": "High",
+    "stage": "Basics",
+    "order": 1
+  },
+  {
+    "id": "A2",
+    "subject": "Python and software engineering foundations",
+    "module": "A1. Shell and Python setup",
+    "topic": "Python fundamentals: syntax, control flow, functions, core data structures, comprehensions",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 2
+  },
+  {
+    "id": "A3",
+    "subject": "Python and software engineering foundations",
+    "module": "A1. Shell and Python setup",
+    "topic": "Git and GitHub Flow: branches, commits, pull requests, merge conflicts, rebase rules",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 3
+  },
+  {
+    "id": "A4",
+    "subject": "Python and software engineering foundations",
+    "module": "A1. Shell and Python setup",
+    "topic": "Environments and tooling: uv, pyproject.toml, lockfiles, Ruff, pip as the compatibility baseline",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 4
+  },
+  {
+    "id": "A5",
+    "subject": "Python and software engineering foundations",
+    "module": "A2. Core language and CS fundamentals",
+    "topic": "Classes, dataclasses, dunder methods, custom exceptions, raise from, modules and packages",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 5
+  },
+  {
+    "id": "A6",
+    "subject": "Python and software engineering foundations",
+    "module": "A2. Core language and CS fundamentals",
+    "topic": "CS fundamentals: Big-O intuition, hash maps and sets, stacks and queues, trees and graphs, recursion, sorting",
+    "importance": "Medium",
+    "stage": "Basics",
+    "order": 6
+  },
+  {
+    "id": "B1",
+    "subject": "APIs, backend and databases",
+    "module": "B1. HTTP and API design",
+    "topic": "HTTP fundamentals (methods, status codes, headers, idempotency) and JSON",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 7
+  },
+  {
+    "id": "B2",
+    "subject": "APIs, backend and databases",
+    "module": "B1. HTTP and API design",
+    "topic": "REST API design: resources, verbs, status semantics, contract design",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 8
+  },
+  {
+    "id": "B10",
+    "subject": "APIs, backend and databases",
+    "module": "B2. Relational databases and SQL",
+    "topic": "Relational modeling: keys, foreign keys, one-to-many and many-to-many via junction tables, normalization",
+    "importance": "High",
+    "stage": "Basics",
+    "order": 9
+  },
+  {
+    "id": "B9",
+    "subject": "APIs, backend and databases",
+    "module": "B2. Relational databases and SQL",
+    "topic": "SQL querying: joins, aggregates, subqueries, CTEs, window functions",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 10
+  },
+  {
+    "id": "A7",
+    "subject": "Python and software engineering foundations",
+    "module": "A2. Core language and CS fundamentals",
+    "topic": "Type hints with mypy or pyright, and typed data models",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 11
+  },
+  {
+    "id": "A8",
+    "subject": "Python and software engineering foundations",
+    "module": "A2. Core language and CS fundamentals",
+    "topic": "Decorators, context managers (with, contextlib), generators and iterators",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 12
+  },
+  {
+    "id": "A10",
+    "subject": "Python and software engineering foundations",
+    "module": "A3. Engineering practice",
+    "topic": "pytest: fixtures, conftest.py, parametrization, mocking (patch where used), integration tests",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 13
+  },
+  {
+    "id": "A13",
+    "subject": "Python and software engineering foundations",
+    "module": "A3. Engineering practice",
+    "topic": "Debugging method and tools: reproduce, isolate, pdb or breakpoint(), logging, git bisect",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 14
+  },
+  {
+    "id": "A14",
+    "subject": "Python and software engineering foundations",
+    "module": "A3. Engineering practice",
+    "topic": "Reading unfamiliar codebases: entry points, tracing one request, ripgrep, reading tests first",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 15
+  },
+  {
+    "id": "C1",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C1. LLM fundamentals (practical mental model)",
+    "topic": "How LLMs behave in practice: next-token prediction, hallucination, non-determinism, pretraining and post-training at a conceptual level",
+    "importance": "High",
+    "stage": "Basics",
+    "order": 16
+  },
+  {
+    "id": "C3",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C1. LLM fundamentals (practical mental model)",
+    "topic": "Tokens and tokenization: counting tokens, tokenizer differences across model families",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 17
+  },
+  {
+    "id": "C4",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C1. LLM fundamentals (practical mental model)",
+    "topic": "Context windows: system prompt, history, retrieved documents, tools and output budget share one limit",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 18
+  },
+  {
+    "id": "E4",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E2. Communication and writing",
+    "topic": "Technical communication to mixed audiences: the ladder of abstraction from business outcome down to code",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 19
+  },
+  {
+    "id": "E1",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E1. Discovery and framing",
+    "topic": "Requirements discovery and scoping: open and probing questions, five whys, SPIN and Gap Selling, separating stated requirements from decision criteria",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 20
+  },
+  {
+    "id": "C7",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C2. Calling LLM APIs in production",
+    "topic": "Calling LLM APIs and SDKs: Messages API, OpenAI SDK, async clients, Batch API, cloud-hosted access",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 21
+  },
+  {
+    "id": "C5",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C1. LLM fundamentals (practical mental model)",
+    "topic": "Temperature, top-p and effort settings: how they trade consistency for variety",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 22
+  },
+  {
+    "id": "C6",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C1. LLM fundamentals (practical mental model)",
+    "topic": "Model families and selection: Claude, GPT and open-weight models judged on capability, cost, latency, context and cloud mandates",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 23
+  },
+  {
+    "id": "C10",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C3. Prompt engineering",
+    "topic": "System prompts and instruction design: persona, constraints, output contract, an explicit path for uncertainty",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 24
+  },
+  {
+    "id": "C11",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C3. Prompt engineering",
+    "topic": "Few-shot examples and example selection",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 25
+  },
+  {
+    "id": "C13",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C3. Prompt engineering",
+    "topic": "Structured output and JSON mode, with retries on parse failure",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 26
+  },
+  {
+    "id": "C12",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C3. Prompt engineering",
+    "topic": "Chain-of-thought and reasoning effort settings",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 27
+  },
+  {
+    "id": "C8",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C2. Calling LLM APIs in production",
+    "topic": "Streaming responses: server-sent events, token deltas, streamed tool calls, partial JSON",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 28
+  },
+  {
+    "id": "C9",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C2. Calling LLM APIs in production",
+    "topic": "Cost, latency and token management: price math, p50 and p95 latency, time to first token, budgets",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 29
+  },
+  {
+    "id": "C14",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C3. Prompt engineering",
+    "topic": "Prompt templates, versioning and environment separation",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 30
+  },
+  {
+    "id": "C15",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C3. Prompt engineering",
+    "topic": "Prompt caching: stable content first, cache-read pricing, cache-write cost",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 31
+  },
+  {
+    "id": "C16",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C4. Tool calling and structured I/O",
+    "topic": "Function and tool calling: JSON Schema tools, the tool-use and tool-result loop, parallel calls, forced tool choice",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 32
+  },
+  {
+    "id": "C17",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C4. Tool calling and structured I/O",
+    "topic": "Pydantic schemas and validation for LLM input and output: validation-error retries, instructor or Pydantic AI",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 33
+  },
+  {
+    "id": "C18",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C4. Tool calling and structured I/O",
+    "topic": "Tool design for agents: narrow tools, clear descriptions, recoverable errors, idempotent actions",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 34
+  },
+  {
+    "id": "A9",
+    "subject": "Python and software engineering foundations",
+    "module": "A2. Core language and CS fundamentals",
+    "topic": "async/await, asyncio and async HTTP clients such as httpx",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 35
+  },
+  {
+    "id": "B3",
+    "subject": "APIs, backend and databases",
+    "module": "B1. HTTP and API design",
+    "topic": "Consuming APIs robustly: timeouts, retries with backoff, rate limits, pagination",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 36
+  },
+  {
+    "id": "B5",
+    "subject": "APIs, backend and databases",
+    "module": "B1. HTTP and API design",
+    "topic": "Building APIs with FastAPI: parameters, Pydantic models, dependency injection, async endpoints, OpenAPI docs",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 37
+  },
+  {
+    "id": "B4",
+    "subject": "APIs, backend and databases",
+    "module": "B1. HTTP and API design",
+    "topic": "Authentication: API keys, OAuth 2.0 client credentials, JWT verification and expiry, SSO awareness",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 38
+  },
+  {
+    "id": "A15",
+    "subject": "Python and software engineering foundations",
+    "module": "A3. Engineering practice",
+    "topic": "Clean code and code review: naming, small functions, separation of concerns, giving and receiving review",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 39
+  },
+  {
+    "id": "A16",
+    "subject": "Python and software engineering foundations",
+    "module": "A3. Engineering practice",
+    "topic": "Software design and layering: modularity, route-service-repository layers, dependency injection, config boundaries",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 40
+  },
+  {
+    "id": "A11",
+    "subject": "Python and software engineering foundations",
+    "module": "A3. Engineering practice",
+    "topic": "Coverage tooling (pytest-cov) and coverage gates in CI",
+    "importance": "Medium",
+    "stage": "Intermediate",
+    "order": 41
+  },
+  {
+    "id": "E3",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E1. Discovery and framing",
+    "topic": "Working with ambiguity and autonomy: decomposing unclear problems, making reversible decisions, owning delivery end to end",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 42
+  },
+  {
+    "id": "E5",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E2. Communication and writing",
+    "topic": "Written deliverables: design docs, decision memos, runbooks, READMEs with assumptions and next steps, status updates",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 43
+  },
+  {
+    "id": "C19",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C5. Retrieval-augmented generation (RAG)",
+    "topic": "RAG fundamentals and the choice between RAG, long context and fine-tuning",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 44
+  },
+  {
+    "id": "C20",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C5. Retrieval-augmented generation (RAG)",
+    "topic": "Chunking: fixed, recursive and semantic splitting; overlap; metadata; structure-aware splitting",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 45
+  },
+  {
+    "id": "C21",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C5. Retrieval-augmented generation (RAG)",
+    "topic": "Embeddings: model choice, dimensions, query and document symmetry, re-embedding after upgrades",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 46
+  },
+  {
+    "id": "C22",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C5. Retrieval-augmented generation (RAG)",
+    "topic": "Vector databases and ANN indexes (HNSW, IVF) with metadata filtering: pgvector, Pinecone, Qdrant, Weaviate, Chroma",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 47
+  },
+  {
+    "id": "C23",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C5. Retrieval-augmented generation (RAG)",
+    "topic": "Hybrid search: BM25 plus dense retrieval fused with reciprocal rank fusion",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 48
+  },
+  {
+    "id": "C24",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C5. Retrieval-augmented generation (RAG)",
+    "topic": "Reranking with cross-encoders",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 49
+  },
+  {
+    "id": "C25",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C5. Retrieval-augmented generation (RAG)",
+    "topic": "Evaluating retrieval and RAG: recall@k, nDCG, faithfulness, answer relevance, RAGAS",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 50
+  },
+  {
+    "id": "B11",
+    "subject": "APIs, backend and databases",
+    "module": "B2. Relational databases and SQL",
+    "topic": "Postgres indexes and EXPLAIN ANALYZE",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 51
+  },
+  {
+    "id": "B12",
+    "subject": "APIs, backend and databases",
+    "module": "B2. Relational databases and SQL",
+    "topic": "Transactions, ACID and isolation levels",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 52
+  },
+  {
+    "id": "B13",
+    "subject": "APIs, backend and databases",
+    "module": "B2. Relational databases and SQL",
+    "topic": "ORMs (SQLAlchemy 2.0) versus raw SQL",
+    "importance": "Medium",
+    "stage": "Intermediate",
+    "order": 53
+  },
+  {
+    "id": "B14",
+    "subject": "APIs, backend and databases",
+    "module": "B2. Relational databases and SQL",
+    "topic": "NoSQL basics: Redis key-value and document stores",
+    "importance": "Medium",
+    "stage": "Intermediate",
+    "order": 54
+  },
+  {
+    "id": "C27",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C6. AI agents",
+    "topic": "The agent loop: reason, act, observe, stop conditions, iteration guards",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 55
+  },
+  {
+    "id": "C28",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C6. AI agents",
+    "topic": "Workflows versus agents, and simplicity-first design",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 56
+  },
+  {
+    "id": "C29",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C6. AI agents",
+    "topic": "ReAct and tool use in practice, with loop limits and runaway-cost guards",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 57
+  },
+  {
+    "id": "C37",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C9. Evaluation and observability",
+    "topic": "Evals: task-specific eval sets from client data, exact and reference checks, regression runs in CI",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 58
+  },
+  {
+    "id": "C39",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C9. Evaluation and observability",
+    "topic": "Tracing tools: LangSmith, Langfuse, Braintrust, Phoenix, OpenTelemetry gen_ai conventions",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 59
+  },
+  {
+    "id": "C40",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C9. Evaluation and observability",
+    "topic": "Guardrails and hallucination detection: groundedness checks, schema and PII filters, NeMo Guardrails, Guardrails AI",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 60
+  },
+  {
+    "id": "C49",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C12. Security, governance and production reliability",
+    "topic": "Prompt injection and jailbreaks: direct and indirect injection, OWASP LLM Top 10 (2025)",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 61
+  },
+  {
+    "id": "C51",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C12. Security, governance and production reliability",
+    "topic": "Excessive-agency controls: least-privilege tools, approval gates, iteration caps, deterministic fallbacks",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 62
+  },
+  {
+    "id": "C31",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C6. AI agents",
+    "topic": "Agent memory: conversation compaction, long-term per-user store, memory retrieval as a tool",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 63
+  },
+  {
+    "id": "C33",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C7. Model Context Protocol (MCP)",
+    "topic": "What MCP is: client and server roles, tools, resources, prompts, transports, governance",
+    "importance": "High",
+    "stage": "Basics",
+    "order": 64
+  },
+  {
+    "id": "C34",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C7. Model Context Protocol (MCP)",
+    "topic": "Building and consuming MCP servers: FastMCP and @mcp.tool, three to five high-value tools, auth, untrusted output",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 65
+  },
+  {
+    "id": "C35",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C8. Agent frameworks",
+    "topic": "Framework landscape and selection: LangGraph, LangChain, LlamaIndex, OpenAI Agents SDK, Claude Agent SDK, CrewAI, AutoGen, Pydantic AI",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 66
+  },
+  {
+    "id": "C36",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C8. Agent frameworks",
+    "topic": "One framework in depth: LangGraph for control, checkpointing and human-in-the-loop; LlamaIndex for ingestion",
+    "importance": "High",
+    "stage": "Advanced",
+    "order": 67
+  },
+  {
+    "id": "C42",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C10. Context engineering and fine-tuning",
+    "topic": "Context engineering: what enters the window, in what order, compaction, just-in-time retrieval",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 68
+  },
+  {
+    "id": "C44",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C10. Context engineering and fine-tuning",
+    "topic": "Decision ladder: prompting, then few-shot, then RAG, then fine-tuning, often combined",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 69
+  },
+  {
+    "id": "D1",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D1. Containers",
+    "topic": "Docker images and Dockerfiles: layers, slim or distroless bases, multi-stage builds, non-root user, pinned versions",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 70
+  },
+  {
+    "id": "D2",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D1. Containers",
+    "topic": "Docker runtime: port mapping, volumes, environment injection, logs and exec for debugging",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 71
+  },
+  {
+    "id": "D3",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D1. Containers",
+    "topic": "docker-compose multi-service stacks: API, Postgres, vector store, reverse proxy; depends_on, healthchecks, .env files",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 72
+  },
+  {
+    "id": "D4",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D1. Containers",
+    "topic": "Container registries and image scanning: ECR, ACR, Artifact Registry, Docker Hub, GHCR, Trivy, mirrored registries",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 73
+  },
+  {
+    "id": "D5",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D1. Containers",
+    "topic": "Kubernetes objects and operations: Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, kubectl, probes, resource limits",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 74
+  },
+  {
+    "id": "D8",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D2. Cloud platforms and core services",
+    "topic": "Choosing the cloud: AWS first, awareness of GCP and Azure, mapping service categories across clouds",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 75
+  },
+  {
+    "id": "D9",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D2. Cloud platforms and core services",
+    "topic": "Identity and access management: roles and least-privilege policies (AWS IAM, GCP IAM, Entra ID and RBAC)",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 76
+  },
+  {
+    "id": "D10",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D2. Cloud platforms and core services",
+    "topic": "Compute: VMs and container services (EC2, ECS, EKS, App Runner, Cloud Run, GKE, Container Apps, AKS)",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 77
+  },
+  {
+    "id": "D11",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D2. Cloud platforms and core services",
+    "topic": "Object storage: S3, Cloud Storage, Azure Blob",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 78
+  },
+  {
+    "id": "D12",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D2. Cloud platforms and core services",
+    "topic": "Serverless functions: Lambda, Cloud Functions, Azure Functions",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 79
+  },
+  {
+    "id": "D13",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D2. Cloud platforms and core services",
+    "topic": "Managed databases: RDS and Aurora, Cloud SQL, Azure SQL, Cosmos DB, DynamoDB, Firestore",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 80
+  },
+  {
+    "id": "D14",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D2. Cloud platforms and core services",
+    "topic": "Secrets management: AWS Secrets Manager or SSM, GCP Secret Manager, Azure Key Vault",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 81
+  },
+  {
+    "id": "D16",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D2. Cloud platforms and core services",
+    "topic": "VPC basics: subnets, security groups, private endpoints, VPN and PrivateLink",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 82
+  },
+  {
+    "id": "D18",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D3. Deployment patterns",
+    "topic": "12-factor configuration and per-environment separation (dev, staging, production)",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 83
+  },
+  {
+    "id": "D19",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D3. Deployment patterns",
+    "topic": "Serverless versus containers: the deployment-shape decision",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 84
+  },
+  {
+    "id": "D20",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D3. Deployment patterns",
+    "topic": "Reverse proxies and ingress: Nginx, Caddy, Traefik, cloud load balancers; TLS termination, rate limiting",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 85
+  },
+  {
+    "id": "D21",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D3. Deployment patterns",
+    "topic": "Managed PaaS shortcuts for pilots: Cloud Run, App Runner, Render, Fly.io, Vercel",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 86
+  },
+  {
+    "id": "D23",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D4. CI/CD",
+    "topic": "GitHub Actions syntax: workflows, triggers, jobs, steps, runners",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 87
+  },
+  {
+    "id": "D24",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D4. CI/CD",
+    "topic": "Build, test and lint jobs with secrets, needs-gating and branch conditions",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 88
+  },
+  {
+    "id": "D25",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D4. CI/CD",
+    "topic": "Building and pushing Docker images from CI",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 89
+  },
+  {
+    "id": "D26",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D4. CI/CD",
+    "topic": "Deploy jobs, environments and manual approval gates",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 90
+  },
+  {
+    "id": "D57",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D9. Scaling, cost and infrastructure as code",
+    "topic": "Terraform: providers, resources, state, plan and apply, modules",
+    "importance": "Medium",
+    "stage": "Intermediate",
+    "order": 91
+  },
+  {
+    "id": "D29",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D5. Observability",
+    "topic": "Structured logging and centralized logs: CloudWatch, Cloud Logging, ELK, Loki",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 92
+  },
+  {
+    "id": "D30",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D5. Observability",
+    "topic": "Metrics and dashboards: Prometheus and Grafana, or Datadog",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 93
+  },
+  {
+    "id": "D31",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D5. Observability",
+    "topic": "Alerting, uptime monitoring and health checks",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 94
+  },
+  {
+    "id": "D33",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D5. Observability",
+    "topic": "Error tracking with Sentry",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 95
+  },
+  {
+    "id": "D34",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D5. Observability",
+    "topic": "Production LLM dashboards: token and cost tracking, online quality checks, guardrail hit rates",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 96
+  },
+  {
+    "id": "D35",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D6. Security and compliance",
+    "topic": "HTTPS, TLS and certificates",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 97
+  },
+  {
+    "id": "D36",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D6. Security and compliance",
+    "topic": "Enterprise identity integration: SSO (SAML, OIDC), Okta and Entra, least-privilege client access",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 98
+  },
+  {
+    "id": "D38",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D6. Security and compliance",
+    "topic": "Compliance vocabulary: SOC 2 Types I and II, HIPAA, GDPR, PII and PHI, DPAs and subprocessors",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 99
+  },
+  {
+    "id": "D40",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D7. Client environments and deployment topologies",
+    "topic": "Client access: VPN, bastion or jump hosts, SSO, least-privilege roles",
+    "importance": "High",
+    "stage": "Basics",
+    "order": 100
+  },
+  {
+    "id": "D41",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D7. Client environments and deployment topologies",
+    "topic": "Single-tenant VPC deployment",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 101
+  },
+  {
+    "id": "D42",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D7. Client environments and deployment topologies",
+    "topic": "Deployment topologies: multi-tenant SaaS, single-tenant VPC, BYOC, on-premises, air-gapped",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 102
+  },
+  {
+    "id": "D45",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D7. Client environments and deployment topologies",
+    "topic": "Data residency and sovereignty: region pinning, in-region processing",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 103
+  },
+  {
+    "id": "D47",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D8. Data integration",
+    "topic": "Python for data: pandas, requests, database drivers",
+    "importance": "Critical",
+    "stage": "Basics",
+    "order": 104
+  },
+  {
+    "id": "D48",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D8. Data integration",
+    "topic": "ETL versus ELT: when each applies",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 105
+  },
+  {
+    "id": "D49",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D8. Data integration",
+    "topic": "Ingestion from client sources: Postgres, MySQL, SQL Server, REST APIs, CSV, JSON, Parquet, Excel, SaaS connectors",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 106
+  },
+  {
+    "id": "D50",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D8. Data integration",
+    "topic": "Data warehouses: Snowflake, BigQuery, Redshift (connect, query, load)",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 107
+  },
+  {
+    "id": "D51",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D8. Data integration",
+    "topic": "Data cleaning and validation: deduplication, nulls, schema and type checks",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 108
+  },
+  {
+    "id": "D54",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D8. Data integration",
+    "topic": "Scheduled RAG ingestion pipelines: chunk, embed and load into a vector store",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 109
+  },
+  {
+    "id": "D56",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D9. Scaling, cost and infrastructure as code",
+    "topic": "Infrastructure cost control: GPU right-sizing, autoscale-to-zero, caching",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 110
+  },
+  {
+    "id": "B16",
+    "subject": "APIs, backend and databases",
+    "module": "B3. Backend services and operations",
+    "topic": "Request lifecycle and web servers: ASGI vs WSGI, uvicorn and gunicorn, reverse proxy",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 111
+  },
+  {
+    "id": "B17",
+    "subject": "APIs, backend and databases",
+    "module": "B3. Backend services and operations",
+    "topic": "Service configuration and structured logging",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 112
+  },
+  {
+    "id": "B18",
+    "subject": "APIs, backend and databases",
+    "module": "B3. Backend services and operations",
+    "topic": "Background jobs and queues: FastAPI BackgroundTasks, Celery or RQ, Redis or RabbitMQ, cloud queues such as SQS",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 113
+  },
+  {
+    "id": "B19",
+    "subject": "APIs, backend and databases",
+    "module": "B3. Backend services and operations",
+    "topic": "Caching: Redis, HTTP cache headers, memoization",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 114
+  },
+  {
+    "id": "B7",
+    "subject": "APIs, backend and databases",
+    "module": "B1. HTTP and API design",
+    "topic": "Webhooks: receiving events, verifying signatures, idempotent handlers",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 115
+  },
+  {
+    "id": "C50",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C12. Security, governance and production reliability",
+    "topic": "PII handling and data governance: redaction before model calls, residency, zero-retention terms, log hygiene",
+    "importance": "Critical",
+    "stage": "Intermediate",
+    "order": 116
+  },
+  {
+    "id": "C52",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C12. Security, governance and production reliability",
+    "topic": "Reliability for LLM apps: retries with backoff, timeouts, model fallback, idempotency keys, rate-limit handling",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 117
+  },
+  {
+    "id": "C53",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C12. Security, governance and production reliability",
+    "topic": "Human-in-the-loop design: approval gates, confidence escalation, audit logs, rollback, pause and resume",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 118
+  },
+  {
+    "id": "C54",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C12. Security, governance and production reliability",
+    "topic": "Production agent operations: per-tenant budgets, eval gates in CI/CD, canary rollouts, environment separation",
+    "importance": "High",
+    "stage": "Advanced",
+    "order": 119
+  },
+  {
+    "id": "A17",
+    "subject": "Python and software engineering foundations",
+    "module": "A4. Second language and advanced idioms",
+    "topic": "JavaScript and TypeScript fundamentals: types, promises, modules, fetch, npm",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 120
+  },
+  {
+    "id": "A18",
+    "subject": "Python and software engineering foundations",
+    "module": "A4. Second language and advanced idioms",
+    "topic": "Minimal React or Next.js front end that calls a backend API",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 121
+  },
+  {
+    "id": "E2",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E1. Discovery and framing",
+    "topic": "Business acumen and domain learning: glossaries, shadowing, reading client documents, teach-back",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 122
+  },
+  {
+    "id": "E10",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E4. Stakeholders, trust and pressure",
+    "topic": "Stakeholder and project management basics: champions and blockers, expectation setting, scope change, adoption, milestones and risk logs",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 123
+  },
+  {
+    "id": "E6",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E3. Building and demonstrating solutions",
+    "topic": "Scrappy prototyping and POCs: working prototypes in days on synthetic data, knowing what to cut",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 124
+  },
+  {
+    "id": "E7",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E3. Building and demonstrating solutions",
+    "topic": "Demos, POCs and pilots: stakeholder-specific scripts, show-don't-tell, rehearsed failure recovery",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 125
+  },
+  {
+    "id": "E8",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E3. Building and demonstrating solutions",
+    "topic": "Presentation and whiteboarding: live architecture sketches, situation-complication-resolution storytelling, executive readouts",
+    "importance": "Medium",
+    "stage": "Intermediate",
+    "order": 126
+  },
+  {
+    "id": "E9",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E3. Building and demonstrating solutions",
+    "topic": "Objection handling: find the root concern (security review, residency, cost) and answer with specifics",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 127
+  },
+  {
+    "id": "E11",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E4. Stakeholders, trust and pressure",
+    "topic": "Conflict resolution and composure under pressure with frustrated executives",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 128
+  },
+  {
+    "id": "E13",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E5. Role fit, feedback and proof",
+    "topic": "Field-to-product feedback loop: turning customer findings and eval failures into product input",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 129
+  },
+  {
+    "id": "C2",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C1. LLM fundamentals (practical mental model)",
+    "topic": "Transformer internals: attention mechanics and training detail beyond the practical level",
+    "importance": "Nice-to-have",
+    "stage": "Advanced",
+    "order": 130
+  },
+  {
+    "id": "C26",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C5. Retrieval-augmented generation (RAG)",
+    "topic": "Advanced retrieval: GraphRAG, agentic retrieval, query decomposition, contextual retrieval",
+    "importance": "Nice-to-have",
+    "stage": "Advanced",
+    "order": 131
+  },
+  {
+    "id": "C30",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C6. AI agents",
+    "topic": "Planning: plan-then-execute, task decomposition, re-planning on failure",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 132
+  },
+  {
+    "id": "C32",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C6. AI agents",
+    "topic": "Multi-agent orchestration: orchestrator-worker, specialists, handoffs",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 133
+  },
+  {
+    "id": "C38",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C9. Evaluation and observability",
+    "topic": "LLM-as-judge, calibrated: pairwise grading, known biases, validation against human labels",
+    "importance": "High",
+    "stage": "Advanced",
+    "order": 134
+  },
+  {
+    "id": "C41",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C9. Evaluation and observability",
+    "topic": "Custom eval frameworks built in-house",
+    "importance": "Nice-to-have",
+    "stage": "Advanced",
+    "order": 135
+  },
+  {
+    "id": "C46",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C10. Context engineering and fine-tuning",
+    "topic": "Model routing economics: quantifying savings from routing across model tiers",
+    "importance": "Nice-to-have",
+    "stage": "Advanced",
+    "order": 136
+  },
+  {
+    "id": "C45",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C10. Context engineering and fine-tuning",
+    "topic": "Fine-tuning and LoRA/PEFT: awareness, dataset quality, evaluation against a prompted baseline",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 137
+  },
+  {
+    "id": "C47",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C11. Multimodal and voice",
+    "topic": "Vision, document AI and OCR: layout-aware parsing, vision-model extraction versus OCR, document RAG",
+    "importance": "Medium",
+    "stage": "Intermediate",
+    "order": 138
+  },
+  {
+    "id": "C48",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C11. Multimodal and voice",
+    "topic": "Voice agents: speech-to-text, LLM and text-to-speech pipelines or realtime models, latency budgets, barge-in",
+    "importance": "Nice-to-have",
+    "stage": "Advanced",
+    "order": 139
+  },
+  {
+    "id": "C43",
+    "subject": "Agentic AI and LLM engineering",
+    "module": "C10. Context engineering and fine-tuning",
+    "topic": "Long-context strategies: recall degradation, chunk-and-summarize, when RAG wins on cost",
+    "importance": "High",
+    "stage": "Advanced",
+    "order": 140
+  },
+  {
+    "id": "B6",
+    "subject": "APIs, backend and databases",
+    "module": "B1. HTTP and API design",
+    "topic": "Flask and minimal frameworks (awareness)",
+    "importance": "Nice-to-have",
+    "stage": "Basics",
+    "order": 141
+  },
+  {
+    "id": "B8",
+    "subject": "APIs, backend and databases",
+    "module": "B1. HTTP and API design",
+    "topic": "gRPC and GraphQL (awareness)",
+    "importance": "Nice-to-have",
+    "stage": "Advanced",
+    "order": 142
+  },
+  {
+    "id": "B15",
+    "subject": "APIs, backend and databases",
+    "module": "B2. Relational databases and SQL",
+    "topic": "Distributed-data concepts: replication, partitioning, consistency (DDIA)",
+    "importance": "Nice-to-have",
+    "stage": "Advanced",
+    "order": 143
+  },
+  {
+    "id": "A19",
+    "subject": "Python and software engineering foundations",
+    "module": "A4. Second language and advanced idioms",
+    "topic": "Go, for infrastructure-heavy customers",
+    "importance": "Nice-to-have",
+    "stage": "Advanced",
+    "order": 144
+  },
+  {
+    "id": "A20",
+    "subject": "Python and software engineering foundations",
+    "module": "A4. Second language and advanced idioms",
+    "topic": "Classic design patterns (GoF)",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 145
+  },
+  {
+    "id": "A12",
+    "subject": "Python and software engineering foundations",
+    "module": "A3. Engineering practice",
+    "topic": "Test-first (TDD) development loop",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 146
+  },
+  {
+    "id": "D7",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D1. Containers",
+    "topic": "Cluster administration, operators, service mesh, autoscaling internals",
+    "importance": "Nice-to-have",
+    "stage": "Advanced",
+    "order": 147
+  },
+  {
+    "id": "D6",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D1. Containers",
+    "topic": "Helm: install and tune existing charts through values.yaml",
+    "importance": "Medium",
+    "stage": "Intermediate",
+    "order": 148
+  },
+  {
+    "id": "D22",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D3. Deployment patterns",
+    "topic": "Blue/green and canary releases, and rollbacks",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 149
+  },
+  {
+    "id": "D27",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D4. CI/CD",
+    "topic": "Self-hosted runners inside client networks",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 150
+  },
+  {
+    "id": "D28",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D4. CI/CD",
+    "topic": "GitLab CI, Jenkins and Azure DevOps awareness",
+    "importance": "Medium",
+    "stage": "Intermediate",
+    "order": 151
+  },
+  {
+    "id": "D32",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D5. Observability",
+    "topic": "Distributed tracing with OpenTelemetry",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 152
+  },
+  {
+    "id": "D37",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D6. Security and compliance",
+    "topic": "API gateways, rate limiting and WAF",
+    "importance": "Medium",
+    "stage": "Intermediate",
+    "order": 153
+  },
+  {
+    "id": "D43",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D7. Client environments and deployment topologies",
+    "topic": "On-premises deployment: self-hosted everything, often on Kubernetes or OpenShift",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 154
+  },
+  {
+    "id": "D44",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D7. Client environments and deployment topologies",
+    "topic": "Air-gapped deployment: private registries, vendored dependencies, offline models",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 155
+  },
+  {
+    "id": "D46",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D7. Client environments and deployment topologies",
+    "topic": "Self-hosted open-weight model serving: vLLM, Ollama, TGI",
+    "importance": "High",
+    "stage": "Advanced",
+    "order": 156
+  },
+  {
+    "id": "D52",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D8. Data integration",
+    "topic": "Orchestration: Airflow, Prefect, Dagster (DAGs, schedules, retries, dependencies)",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 157
+  },
+  {
+    "id": "D53",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D8. Data integration",
+    "topic": "dbt transforms and managed ingestion (Fivetran, Airbyte, AWS Glue)",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 158
+  },
+  {
+    "id": "D55",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D9. Scaling, cost and infrastructure as code",
+    "topic": "Horizontal scaling, load balancing and autoscaling",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 159
+  },
+  {
+    "id": "D58",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D9. Scaling, cost and infrastructure as code",
+    "topic": "Pulumi, CDK and Ansible",
+    "importance": "Nice-to-have",
+    "stage": "Advanced",
+    "order": 160
+  },
+  {
+    "id": "D39",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D6. Security and compliance",
+    "topic": "Government accreditation: RMF, NIST 800-53, STIGs, FedRAMP",
+    "importance": "Nice-to-have",
+    "stage": "Advanced",
+    "order": 161
+  },
+  {
+    "id": "D15",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D2. Cloud platforms and core services",
+    "topic": "Managed AI services inside the client's cloud: Bedrock or SageMaker, Vertex AI, Azure OpenAI or AI Foundry",
+    "importance": "Medium",
+    "stage": "Intermediate",
+    "order": 162
+  },
+  {
+    "id": "D17",
+    "subject": "Cloud, deployment, security and data integration",
+    "module": "D2. Cloud platforms and core services",
+    "topic": "Load balancers, DNS and CDN",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 163
+  },
+  {
+    "id": "B20",
+    "subject": "APIs, backend and databases",
+    "module": "B3. Backend services and operations",
+    "topic": "Basic architecture diagrams and failure-mode reasoning across client, API, workers, database, cache and external APIs",
+    "importance": "High",
+    "stage": "Advanced",
+    "order": 164
+  },
+  {
+    "id": "E12",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E4. Stakeholders, trust and pressure",
+    "topic": "Trusted-advisor posture: credibility, reliability, customer empathy, saying no",
+    "importance": "Medium",
+    "stage": "Advanced",
+    "order": 165
+  },
+  {
+    "id": "E14",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E5. Role fit, feedback and proof",
+    "topic": "Interview readiness: decomposing a vague goal, practical coding against a spec, customer or case rounds",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 166
+  },
+  {
+    "id": "E15",
+    "subject": "Customer-facing and solutions skills",
+    "module": "E5. Role fit, feedback and proof",
+    "topic": "Portfolio and public proof-of-work: live deployed URL, demo video, eval write-up, mock discovery and decision memo",
+    "importance": "High",
+    "stage": "Intermediate",
+    "order": 167
+  }
+]

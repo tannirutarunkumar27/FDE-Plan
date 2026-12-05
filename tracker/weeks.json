@@ -1,0 +1,158 @@
+[
+{
+"w": 1,
+"title": "Terminal, Python and Git",
+"goal": "Be fluent in the shell, write small Python programs, and ship a first repo through a pull request.",
+"out": "Fieldkit CLI v0 (crop log) in a GitHub repo with one merged PR."
+},
+{
+"w": 2,
+"title": "Python that scales: classes, types, tests, debugging",
+"goal": "Write typed, tested, readable Python and debug it methodically.",
+"out": "Fieldkit v0.2: dataclass models, type-checked, pytest suite, one bug found with a debugger."
+},
+{
+"w": 3,
+"title": "HTTP, REST and robust API clients",
+"goal": "Speak HTTP fluently and call third-party APIs without fragile code.",
+"out": "A resilient API client (timeouts, retries, async) with tests."
+},
+{
+"w": 4,
+"title": "SQL and Postgres",
+"goal": "Model data, write real queries, and read a query plan.",
+"out": "Farm database schema + 15 queries + one indexed speed-up with EXPLAIN evidence."
+},
+{
+"w": 5,
+"title": "FastAPI, auth and webhooks",
+"goal": "Build and secure an API other systems can call.",
+"out": "Farm-API v0: CRUD, API-key and JWT auth, signed webhook receiver."
+},
+{
+"w": 6,
+"title": "Backend design: layers, ORM, queues, cache",
+"goal": "Structure a service the way a client team can maintain it.",
+"out": "Farm-API v1: layered, SQLAlchemy, background job, Redis cache, 80%+ coverage."
+},
+{
+"w": 7,
+"title": "LLM fundamentals and your first API calls",
+"goal": "Understand tokens, context, cost and latency, and call a model from code.",
+"out": "CLI chat with streaming and a live cost meter."
+},
+{
+"w": 8,
+"title": "Prompting, structured output and tool calling",
+"goal": "Get reliable, typed output from models and let them call your functions.",
+"out": "Crop advisor: extracts structured data from messy notes and calls tools."
+},
+{
+"w": 9,
+"title": "RAG I: chunking, embeddings, vector search",
+"goal": "Turn documents into a searchable knowledge base.",
+"out": "Ingestion pipeline: documents to chunks to pgvector with metadata."
+},
+{
+"w": 10,
+"title": "RAG II: retrieval quality and evaluation",
+"goal": "Measure and improve retrieval, not just build it.",
+"out": "Atlas RAG core: cited answers API plus a 30-question eval with recall@k."
+},
+{
+"w": 11,
+"title": "Agents from scratch",
+"goal": "Build the agent loop yourself before using a framework.",
+"out": "A research agent with guards, memory and a trace log."
+},
+{
+"w": 12,
+"title": "MCP and agent frameworks",
+"goal": "Expose your systems to models through MCP and learn one framework deeply.",
+"out": "An MCP server for the farm API plus a LangGraph agent that uses it."
+},
+{
+"w": 13,
+"title": "Evals and observability",
+"goal": "Prove quality with evals and see inside running agents.",
+"out": "Eval suite in CI plus tracing dashboard for Atlas."
+},
+{
+"w": 14,
+"title": "Security, reliability and context engineering",
+"goal": "Make agents safe, predictable and cost-aware.",
+"out": "Atlas hardened: injection tests, PII redaction, approval gate, retries and fallbacks."
+},
+{
+"w": 15,
+"title": "Docker and CI/CD",
+"goal": "Package and ship reproducibly.",
+"out": "Atlas in Docker Compose with a GitHub Actions pipeline."
+},
+{
+"w": 16,
+"title": "Cloud fundamentals and first deployment",
+"goal": "Deploy to a real cloud and manage identity, secrets and storage.",
+"out": "Atlas live on a managed container service with secrets and a database."
+},
+{
+"w": 17,
+"title": "Observability, TLS and Kubernetes basics",
+"goal": "Operate what you deploy.",
+"out": "Logs, metrics, alerts, error tracking, and a local Kubernetes deploy."
+},
+{
+"w": 18,
+"title": "Data integration",
+"goal": "Connect to the messy data clients actually have.",
+"out": "Pipeline from CSV, API and database sources into a warehouse and the RAG index."
+},
+{
+"w": 19,
+"title": "Scale, cost and infrastructure as code",
+"goal": "Reproduce infrastructure and control cost.",
+"out": "Terraform for the Atlas stack plus a canary/rollback runbook."
+},
+{
+"w": 20,
+"title": "Enterprise and client environments",
+"goal": "Work inside client constraints: SSO, VPCs, residency, on-prem, air-gapped.",
+"out": "Client-VPC deployment design doc plus a self-hosted model running locally."
+},
+{
+"w": 21,
+"title": "Advanced AI topics and a second language",
+"goal": "Fill the remaining AI gaps and build a minimal front end.",
+"out": "Document-AI demo and a small TypeScript/React UI on top of Atlas."
+},
+{
+"w": 22,
+"title": "Capstone M0: discovery and design",
+"goal": "Run a mock client discovery and design Harvest Desk.",
+"out": "Requirements doc, architecture diagram, ADRs, repo with CI."
+},
+{
+"w": 23,
+"title": "Capstone M1: data and retrieval",
+"goal": "Ingest the client's data and make retrieval measurably good.",
+"out": "Ingestion + hybrid retrieval + eval baseline."
+},
+{
+"w": 24,
+"title": "Capstone M2: agent and MCP tools",
+"goal": "Build the agent that takes actions through tools.",
+"out": "Agent with 4 MCP tools, approval gates and traces."
+},
+{
+"w": 25,
+"title": "Capstone M3-M4: hardening and deployment",
+"goal": "Secure, observe and deploy Harvest Desk.",
+"out": "Deployed system, dashboards, IaC, client-VPC variant."
+},
+{
+"w": 26,
+"title": "Capstone M5-M6, portfolio and interviews",
+"goal": "Package your proof of work and practice the interviews.",
+"out": "Case study, demo video, mock interviews, application plan."
+}
+]
