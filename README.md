@@ -37,7 +37,7 @@ It opens on your next unfinished day. Animated 3D wireframe backgrounds sit behi
 - Day view with reading links, steps, worked example, check questions, minutes and notes.
 - Spaced review queue (1, 3, 7, 21 and 45 days), a Sunday mixed quiz, a weekly if-then plan, and interview drills from week 8.
 - Career tab: 22-item checklist, interview practice log and an application tracker.
-- A "Watch" card on 156 of 189 days with 258 English and 207 Telugu YouTube videos (filter by language in Settings), plus 52 role and interview videos on the Career tab. Most links were seen in search results only, not opened, so spot-check before relying on one.
+- A "Watch" card on 175 of 189 days with 323 English and 207 Telugu YouTube videos (filter by language in Settings), plus 52 role and interview videos on the Career tab. Most links were seen in search results only, not opened, so spot-check before relying on one.
 - Progress saves to your Claude account when signed in, and always in the browser.
 
 ## Honest notes

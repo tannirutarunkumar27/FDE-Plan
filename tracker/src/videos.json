@@ -1,4 +1,897 @@
 {
+"74": [
+{
+"t": "CMU AI Agents 2026: 5. Planning, Task Decomposition, and Multi-Agent Coordination",
+"u": "https://www.youtube.com/watch?v=S8v-dR4s29M",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "University lecture directly on planning and task decomposition for agents; 2026 so current. Skim the decomposition part ..."
+},
+{
+"t": "Chapter 6: Planning - Agentic Design Patterns, Antonio Gulli",
+"u": "https://www.youtube.com/watch?v=POmdF6-1mOo",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Walks through the planning pattern chapter of a widely read agentic design patterns book; shorter alternative to the lec..."
+},
+{
+"t": "LangChain Explained in Telugu - Build AI Agents from Scratch, LangGraph, RAG, MCP & LangSmith",
+"u": "https://www.youtube.com/watch?v=ShRMfWRWb_o",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 2
+},
+{
+"t": "AI Agents Course (listed as Vamsi Bhavani free full course in Telugu)",
+"u": "https://www.youtube.com/watch?v=G1fD_kyQ-QU",
+"ch": "Vamsi Bhavani",
+"lg": "te",
+"len": "",
+"v": 0
+},
+{
+"t": "AI Agents Free Course in Telugu (n8n, agents, RAG, MCP; about 8 h per summary; title says \"(2027)\")",
+"u": "https://www.youtube.com/watch?v=kvOMVpqFExo",
+"ch": "",
+"lg": "te",
+"len": "about 8 h (per summary)",
+"v": 0
+}
+],
+"81": [
+{
+"t": "LangGraph vs OpenAI Agents SDK vs Claude Agent SDK",
+"u": "https://www.youtube.com/watch?v=8C3LB6TPxwk",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Compares the three runtimes most relevant to a Claude-centred plan, which is the choose-a-framework question."
+},
+{
+"t": "AI Agent Frameworks 2025: Comparing LangGraph, CrewAI, AutoGen, and OpenAI SDK",
+"u": "https://www.youtube.com/watch?v=ZV4iyTBDTFU",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Broader 2025 landscape survey of the main frameworks, useful as the \"landscape\" half of the day."
+},
+{
+"t": "LangChain Explained in Telugu - Build AI Agents from Scratch, LangGraph, RAG, MCP & LangSmith",
+"u": "https://www.youtube.com/watch?v=ShRMfWRWb_o",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 2
+}
+],
+"94": [
+{
+"t": "How to prevent PII data from being shared by LLMs in Amazon Bedrock",
+"u": "https://www.youtube.com/watch?v=9fSGAKjC53Y",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Shows block-or-mask PII guardrails in front of an LLM, a concrete pattern for redacting before the model. Vendor-specifi..."
+},
+{
+"t": "Protect sensitive data with Azure AI Language PII Redaction",
+"u": "https://www.youtube.com/watch?v=ZDaog_MJGS8",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Second vendor view of PII detection and redaction over text, documents and transcripts. Weak on governance policy; treat..."
+}
+],
+"116": [
+{
+"t": "Protect RESTful APIs Using AWS Web Application Firewall (WAF)",
+"u": "https://www.youtube.com/watch?v=_-OHHAbw7c0",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Shows a WAF in front of an API gateway endpoint. AWS-specific; I found no vendor-neutral explainer covering TLS, gateway..."
+},
+{
+"t": "Amazon API Gateway Mutual TLS with DEMO",
+"u": "https://www.youtube.com/watch?v=qdVuWxWzBLw",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Covers TLS and mutual TLS at an API gateway with a demo. AWS-specific. A ByteByteGo HTTP vs HTTPS video exists per a sea..."
+}
+],
+"118": [
+{
+"t": "Helm and Helm Charts Explained - Helm Tutorial for Beginners",
+"u": "https://www.youtube.com/watch?v=w51lDVuRWuk",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Beginner course on charts, repositories, commands and releases, which fits operating an existing chart."
+},
+{
+"t": "Helm Explained for Beginners: Create Your First Helm Chart (Kubernetes Hands-On)",
+"u": "https://www.youtube.com/watch?v=_54bTTQ5VyE",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Hands-on; explains why one chart replaces per-environment YAML copies. Chart authoring is a bonus beyond the day."
+},
+{
+"t": "Kubernetes Full Course in 5.5 Hours (in Telugu)",
+"u": "https://www.youtube.com/watch?v=y8pRLoy7E_A",
+"ch": "",
+"lg": "te",
+"len": "about 5.5 h",
+"v": 2
+},
+{
+"t": "What is Helm in Telugu - Telugu DevOps Guru",
+"u": "https://www.youtube.com/watch?v=a_ublU79ru4",
+"ch": "Telugu DevOps Guru",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"120": [
+{
+"t": "Complete Python Pandas Data Science Tutorial! (2024 ...)",
+"u": "https://www.youtube.com/watch?v=2uvysYbKdjM",
+"ch": "Keith Galli",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Full pandas course: DataFrames, CSV/Excel/Parquet loading, GroupBy, pivot tables, pandas 2.0 features. Code repo is publ..."
+},
+{
+"t": "Solving 100 Python Pandas Problems! (from easy to very ...)",
+"u": "https://www.youtube.com/watch?v=i7v2m-ebXB4",
+"ch": "Keith Galli",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Practice set after the course; matches the plan's \"do\" exercises."
+},
+{
+"t": "PYTHON PANDAS TUTORIAL IN TELUGU (తెలుగు లో) || COMPLETE PANDAS TUTORIALS IN TELUGU || DATA SCIENCE",
+"u": "https://www.youtube.com/watch?v=brgzTJwHIKI",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 2
+},
+{
+"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
+"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+},
+{
+"t": "covered inside PythonLife full course (data science chapters per search text)",
+"u": "https://www.youtube.com/watch?v=h1WdbfoHeac",
+"ch": "PythonLife",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"121": [
+{
+"t": "ETL vs ELT: The Real Difference in Modern Data Pipelines",
+"u": "https://www.youtube.com/watch?v=FlLwo99Q568",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Explains order of transform step and when each fits modern warehouses."
+},
+{
+"t": "ETL & ELT Explained in 4 minutes",
+"u": "https://www.youtube.com/watch?v=WQu6zrSpiOY",
+"ch": "",
+"lg": "en",
+"len": "about 4 min (per title)",
+"v": 2,
+"w": "Quick definition video, good as a warm-up. Does not cover client-source ingestion specifics."
+},
+{
+"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
+"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+},
+{
+"t": "Azure Data Factory Course in Telugu (తెలుగులో) - Part 1",
+"u": "https://www.youtube.com/watch?v=R3SxA6A09h0",
+"ch": "",
+"lg": "te",
+"len": "series",
+"v": 0
+}
+],
+"122": [
+{
+"t": "How to Validate Your pandas DataFrame with Pandera",
+"u": "https://www.youtube.com/watch?v=CB8D7RUM-lI",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Schema-style validation of DataFrames, the practical core of validation and contracts. No video on data contracts as a c..."
+},
+{
+"t": "Great Expectations (GX) for DATA Testing - Introduction",
+"u": "https://www.youtube.com/watch?v=F3yvXqzkDhU",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Introduces expectations-based data quality testing."
+},
+{
+"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
+"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"123": [
+{
+"t": "What is a Cloud Data Warehouse?",
+"u": "https://www.youtube.com/watch?v=_X0gUZLXKuk",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Concept-level introduction to cloud warehouses."
+},
+{
+"t": "What Is BigQuery - Breaking Down What BigQuery Is And ...",
+"u": "https://www.youtube.com/watch?v=pud-vuNE15g",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Serverless warehouse concepts for the BigQuery side. Snowflake and Redshift are not covered by this one."
+},
+{
+"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
+"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+},
+{
+"t": "Data Warehouse in Telugu",
+"u": "https://www.youtube.com/watch?v=xFLE1_V7u6M",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"124": [
+{
+"t": "2-Build RAG Pipeline From Scratch-Data Ingestion to Vector DB Pipeline-Part 1",
+"u": "https://www.youtube.com/watch?v=MykcjWPJ6T4",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Covers load, chunk, embed and store, the ingestion half of RAG. Scheduling is not shown in the title."
+},
+{
+"t": "Build a Production-Ready RAG with Ingestion & DAG Pipelines",
+"u": "https://www.youtube.com/watch?v=o4q2s1u6YRk",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "DAG-based ingestion for production RAG, closest to scheduled and orchestrated ingestion."
+},
+{
+"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
+"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"125": [
+{
+"t": "Airflow vs Dagster vs Prefect: Which Data Orchestration Platform Should You Use?",
+"u": "https://www.youtube.com/watch?v=4qw3XvhJzek",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Direct three-way comparison."
+},
+{
+"t": "Airflow vs Dagster vs Prefect",
+"u": "https://www.youtube.com/watch?v=wghdlKluFSU",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Second comparison for a different explanation style."
+},
+{
+"t": "Apache Airflow Tutorial for Data Engineers",
+"u": "https://www.youtube.com/watch?v=9swyGVpXAwE",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 2
+},
+{
+"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
+"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"126": [
+{
+"t": "Building data pipelines with Airbyte and dbt - Webinar",
+"u": "https://www.youtube.com/watch?v=d-POqk_kKwU",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Introduces both a managed connector tool and dbt together. No plain beginner dbt course was found in this search."
+},
+{
+"t": "How to automate you data pipelines using Fivetran and dbt on Snowflake",
+"u": "https://www.youtube.com/watch?v=W4NjM5jaqSs",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Managed-connector plus dbt on a warehouse. Vendor demo."
+},
+{
+"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
+"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"129": [
+{
+"t": "Kubernetes Autoscaling and FinOps Best Practices, with Amin Astaneh",
+"u": "https://www.youtube.com/watch?v=NJ6ymJWC-5s",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Only result that touches autoscaling plus cost together."
+},
+{
+"t": "FinOps Explained: Master Cloud Cost Management & Optimization for Beginners",
+"u": "https://www.youtube.com/watch?v=472D_UGqdxA",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Beginner FinOps vocabulary for cost control."
+}
+],
+"130": [
+{
+"t": "Blue-Green vs Canary vs Rolling Deploy Explained",
+"u": "https://www.youtube.com/watch?v=Kmi4VfxRsvw",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Compares the three strategies side by side."
+},
+{
+"t": "Progressive Delivery Explained - Big Bang (Recreate), Blue-Green, Rolling Updates, Canaries",
+"u": "https://www.youtube.com/watch?v=HKkhD6nokC8",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Broader progressive-delivery framing including canaries."
+}
+],
+"131": [
+{
+"t": "Self-Hosted Runners in GitHub Actions",
+"u": "https://www.youtube.com/watch?v=wBprdBN4hCo",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Directly on self-hosted runners."
+},
+{
+"t": "Jenkins vs. GitLab: Choosing the Right CI/CD Tool",
+"u": "https://www.youtube.com/watch?v=500a1G5wqKo",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Covers the Jenkins and GitLab CI side of the day."
+},
+{
+"t": "Day-7: Real Time DevOps CI/CD Detailed Explanation (Mr.KK, Telugu DevOps per summary)",
+"u": "https://www.youtube.com/watch?v=Eo4k0VlSw70",
+"ch": "Mr.KK",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"134": [
+{
+"t": "SAML vs OpenID Connect (OIDC) Explained.",
+"u": "https://www.youtube.com/watch?v=WkpPtE2Lx_g",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Core SAML vs OIDC comparison."
+},
+{
+"t": "SAML vs. SCIM",
+"u": "https://www.youtube.com/watch?v=-U5oXlpVTLE",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Explains sign-in (SAML) vs provisioning (SCIM)."
+}
+],
+"135": [
+{
+"t": "ISO 27001 vs. SOC 2 vs. HIPAA: Which Compliance Path Suits Your SMB in 2025?",
+"u": "https://www.youtube.com/watch?v=hJtR19l2v_g",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Compares three of the four named frameworks, 2025. Vendor-flavoured."
+},
+{
+"t": "Cloud Compliance Explained: SOC 2, HIPAA, PCI-DSS & GDPR Guide",
+"u": "https://www.youtube.com/watch?v=uXVo8okPc6A",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Overview of cloud compliance terms. FedRAMP: none found."
+}
+],
+"136": [
+{
+"t": "VPC Connectivity: Peering vs Transit Gateway vs PrivateLink",
+"u": "https://www.youtube.com/watch?v=lp9KRoXZhfM",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Side-by-side of private connectivity options, which is what a client VPC conversation needs."
+},
+{
+"t": "AWS re:Invent 2024 - Simplify cross-VPC resource access with PrivateLink and VPC Lattice (NET218-NEW)",
+"u": "https://www.youtube.com/watch?v=SRgwjU18nvk",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Official-conference depth on PrivateLink. Long and advanced; use selectively."
+},
+{
+"t": "AWS Basic Project 1 || VPC + EC2 Hands On || VPC || Subnets || IGW || SG || EC2 || In Telugu",
+"u": "https://www.youtube.com/watch?v=cyy2ok-00qs",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 2
+},
+{
+"t": "AWS beginners guide -1 in telugu VPC, Subnets,NAT and Internet Gateway, SG ,Route table#aws#devops",
+"u": "https://www.youtube.com/watch?v=HzwSb4xqnOQ",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"137": [
+{
+"t": "AWS re:Invent 2024 - Well-architected for data residency with hybrid cloud services (HYB309)",
+"u": "https://www.youtube.com/watch?v=Lby2YjaUWXQ",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Data residency design guidance from a cloud vendor."
+},
+{
+"t": "The Three Dimensions of Data Sovereignty - Thales Security Sessions",
+"u": "https://www.youtube.com/watch?v=on1KCBMKVso",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Explains residency vs access vs stewardship, a good vocabulary frame."
+}
+],
+"138": [
+{
+"t": "Zarf Explained: DevSecOps for Air-Gapped & Offline Environments",
+"u": "https://www.youtube.com/watch?v=7uRjBfoGk3Q",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Shows packaging software for disconnected Kubernetes."
+},
+{
+"t": "KubeCon EU 2022: Deploying Applications into Air Gap Environments",
+"u": "https://www.youtube.com/watch?v=ycraN1KFyDU",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Vendor-delivery-into-customer-air-gap talk, close to the FDE use case. 2022, so dated."
+}
+],
+"139": [
+{
+"t": "Ollama vs vLLM vs llama.cpp: Which Inference Engine to Use?",
+"u": "https://www.youtube.com/watch?v=7lPOON0CDp4",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Three-way comparison of the inference engines. Earlier notes already have 3-xmA0C_Xr4 for this day."
+},
+{
+"t": "vLLM VS Ollama. Explained in 16-Bit",
+"u": "https://www.youtube.com/watch?v=oML9lTnJjX8",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Second explanation, extra option."
+}
+],
+"141": [
+{
+"t": "Everything You Need To Know About Agent Observability - Danny Gollapalli and Ben Hylak, Raindrop",
+"u": "https://www.youtube.com/watch?v=-aM2EDTiaMs",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Agent monitoring talk from practitioners."
+},
+{
+"t": "AgentOps: Running AI Agents in the Real World",
+"u": "https://www.youtube.com/watch?v=QscjNE65d8A",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Reliability, observability and safety for deployed agents."
+}
+],
+"142": [
+{
+"t": "Pdf Parsing with Scanned Images, Tables, Text with Docling, Claude 3.7, GPT 4.5, Llama 4",
+"u": "https://www.youtube.com/watch?v=26thuRsxiUc",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Compares open-source parsing and vision models on hard PDFs."
+},
+{
+"t": "Agentic Document Extraction",
+"u": "https://www.youtube.com/watch?v=Yrj3xqh3k6Y",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Structure-aware extraction of tables and layout. Possibly a vendor demo."
+}
+],
+"143": [
+{
+"t": "RAG vs Fine-Tuning vs Prompt Engineering: Optimizing AI Models",
+"u": "https://www.youtube.com/watch?v=zYGDpG-pTho",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Decision frame for when to fine-tune. Model routing: none found."
+},
+{
+"t": "Fine-Tuning LLMs: When to Train vs Use RAG or Prompts",
+"u": "https://www.youtube.com/watch?v=cZ-Y_JYxsaI",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Adds when to train vs prompt."
+}
+],
+"144": [
+{
+"t": "Real-time voice AI agents, explained (before you build one)",
+"u": "https://www.youtube.com/watch?v=YGgErBnx6po",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Voice half of the day (cascaded vs speech-to-speech). Transformers half already covered in earlier notes (wjZofJX0v4M)."
+},
+{
+"t": "Build Hour: Voice Agents",
+"u": "https://www.youtube.com/watch?v=rpj1m0wYs8M",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Hands-on Realtime-API voice agent session."
+},
+{
+"t": "What is LLM? How Large Language Models Work? AI Tutorial In Telugu",
+"u": "https://www.youtube.com/watch?v=AjNfashFq28",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"146": [
+{
+"t": "From Agent to App - Integrating LangGraph with FastAPI and React UI",
+"u": "https://www.youtube.com/watch?v=V2WtuI8NlEE",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "React front end calling a FastAPI agent backend with streaming. Another option, hOAAg1WaZh8, is in earlier notes."
+},
+{
+"t": "React with TypeScript Full Course in Telugu",
+"u": "https://www.youtube.com/watch?v=LfWPHX2gthQ",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+},
+{
+"t": "React JS Full Course in Telugu (about 15 h per summary)",
+"u": "https://www.youtube.com/watch?v=1UdRDCIvdNk",
+"ch": "",
+"lg": "te",
+"len": "about 15 h",
+"v": 0
+},
+{
+"t": "Complete ReactJs Tutorial in Telugu (Telugu IT Tutorials per summary)",
+"u": "https://www.youtube.com/playlist?list=PLq_d8fc5zu_PZg-qa1g-ajOswMdKMyZ6H",
+"ch": "Telugu IT Tutorials",
+"lg": "te",
+"len": "17 videos",
+"v": 0,
+"pl": 1
+}
+],
+"158": [
+{
+"t": "Build a Streaming LangChain Agent in Next.js with useStream",
+"u": "https://www.youtube.com/watch?v=piK5WTXAEAQ",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Minimal streaming agent chat UI with history. LangChain-specific."
+},
+{
+"t": "From Agent to App - Integrating LangGraph with FastAPI and React UI",
+"u": "https://www.youtube.com/watch?v=V2WtuI8NlEE",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Streaming and live tool-call rendering in React. Same video as the day 146 row."
+},
+{
+"t": "React with TypeScript Full Course in Telugu",
+"u": "https://www.youtube.com/watch?v=LfWPHX2gthQ",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"165": [
+{
+"t": "Reducing the cost of LLMs in production",
+"u": "https://www.youtube.com/watch?v=zZGYnZ3HBOY",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Cost levers in production for the cost-doc exercise."
+},
+{
+"t": "Optimizing LLM Token Budgets",
+"u": "https://www.youtube.com/watch?v=WgINz7duDCM",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Token-budget thinking for estimating cost per request."
+}
+],
+"186": [
+{
+"t": "Smarter or cheaper: Claude AI model effort - which one to use?",
+"u": "https://www.youtube.com/watch?v=u4lsYY2Ovzc",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Only loosely related (effort vs cost on Claude). Nothing found on refusals or model deprecation; read Anthropic docs ins..."
+}
+],
+"189": [
+{
+"t": "Build a Database AI Agent with MCP Server + PostgreSQL + Claude Desktop",
+"u": "https://www.youtube.com/watch?v=dD_k5i_fCIQ",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "MCP database agent, the text-to-SQL part. Computer use: none found."
+},
+{
+"t": "SQL-MCP : How to connect SQL database with Claude AI using Model Context Protocol",
+"u": "https://www.youtube.com/watch?v=E9PCwRvIA8c",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Second MCP-to-SQL walkthrough."
+}
+],
+"14": [
+{
+"t": "Communicating Tech Info to Non-Technical Stakeholders",
+"u": "https://www.youtube.com/watch?v=ZGIxiHbTm-c",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Direct on the theme. Earlier notes already hold three other videos on this theme."
+},
+{
+"t": "Job Interview Practice English + Telugu",
+"u": "https://www.youtube.com/watch?v=jwYTL5zZnx4",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"28": [
+{
+"t": "How Do You Deal With Ambiguity At Work?",
+"u": "https://www.youtube.com/watch?v=GWIM_Sdz158",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Direct on the theme. Alternate not checked: IK1dOnFauVY (VUCA model)."
+}
+],
+"49": [
+{
+"t": "How to Handle Sales Objections Like a Trusted Advisor (5 Steps)",
+"u": "https://www.youtube.com/watch?v=ag8l7swhcmw",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Objection handling framed for advisors rather than pushy selling."
+}
+],
+"63": [
+{
+"t": "Managing Stakeholders in Software Development: From Chaos to Collaboration",
+"u": "https://www.youtube.com/watch?v=gQDPLTzN4p0",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Software-team angle on stakeholders.",
+"old": 1
+}
+],
+"70": [
+{
+"t": "5 Tips for System Design Interviews",
+"u": "https://www.youtube.com/watch?v=CtmBGH8MkX4",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Whiteboard-style technical explanation habits (go high level first). Interview-oriented, not customer-oriented."
+},
+{
+"t": "Job Interview Practice English + Telugu",
+"u": "https://www.youtube.com/watch?v=jwYTL5zZnx4",
+"ch": "",
+"lg": "te",
+"len": "",
+"v": 0
+}
+],
+"77": [
+{
+"t": "How to Handle Conflict At Work (3 Strategies)",
+"u": "https://www.youtube.com/watch?v=BB-tB4JInYo",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Direct on the theme. Alternate not checked: jdyUyx0r6SQ."
+},
+{
+"t": "AI Agents Free Course in Telugu (n8n, agents, RAG, MCP; about 8 h per summary; title says \"(2027)\")",
+"u": "https://www.youtube.com/watch?v=kvOMVpqFExo",
+"ch": "",
+"lg": "te",
+"len": "about 8 h (per summary)",
+"v": 0
+}
+],
+"84": [
+{
+"t": "Consultants: Become The Trusted Advisor with Charles Green",
+"u": "https://www.youtube.com/watch?v=M4kfMF5omPE",
+"ch": "",
+"lg": "en",
+"len": "",
+"v": 2,
+"w": "Interview with the book's co-author on becoming a client's trusted advisor."
+}
+],
 "7": [
 {
 "t": "What is a Forward Deployed Engineer? FDEs Explained for Beginners!",
@@ -588,50 +1481,6 @@
 "v": 0
 }
 ],
-"120": [
-{
-"t": "PYTHON PANDAS TUTORIAL IN TELUGU (తెలుగు లో) || COMPLETE PANDAS TUTORIALS IN TELUGU || DATA SCIENCE",
-"u": "https://www.youtube.com/watch?v=brgzTJwHIKI",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 2
-},
-{
-"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
-"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
-},
-{
-"t": "covered inside PythonLife full course (data science chapters per search text)",
-"u": "https://www.youtube.com/watch?v=h1WdbfoHeac",
-"ch": "PythonLife",
-"lg": "te",
-"len": "",
-"v": 0
-}
-],
-"125": [
-{
-"t": "Apache Airflow Tutorial for Data Engineers",
-"u": "https://www.youtube.com/watch?v=9swyGVpXAwE",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 2
-},
-{
-"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
-"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
-}
-],
 "113": [
 {
 "t": "1 - Centralized Logging with Grafana, Loki & Alloy",
@@ -731,24 +1580,6 @@
 "len": "30+ h",
 "v": 2,
 "pl": 1
-}
-],
-"136": [
-{
-"t": "AWS Basic Project 1 || VPC + EC2 Hands On || VPC || Subnets || IGW || SG || EC2 || In Telugu",
-"u": "https://www.youtube.com/watch?v=cyy2ok-00qs",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 2
-},
-{
-"t": "AWS beginners guide -1 in telugu VPC, Subnets,NAT and Internet Gateway, SG ,Route table#aws#devops",
-"u": "https://www.youtube.com/watch?v=HzwSb4xqnOQ",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
 }
 ],
 "151": [
@@ -4117,52 +4948,6 @@
 "v": 0
 }
 ],
-"144": [
-{
-"t": "What is LLM? How Large Language Models Work? AI Tutorial In Telugu",
-"u": "https://www.youtube.com/watch?v=AjNfashFq28",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
-}
-],
-"74": [
-{
-"t": "LangChain Explained in Telugu - Build AI Agents from Scratch, LangGraph, RAG, MCP & LangSmith",
-"u": "https://www.youtube.com/watch?v=ShRMfWRWb_o",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 2
-},
-{
-"t": "AI Agents Course (listed as Vamsi Bhavani free full course in Telugu)",
-"u": "https://www.youtube.com/watch?v=G1fD_kyQ-QU",
-"ch": "Vamsi Bhavani",
-"lg": "te",
-"len": "",
-"v": 0
-},
-{
-"t": "AI Agents Free Course in Telugu (n8n, agents, RAG, MCP; about 8 h per summary; title says \"(2027)\")",
-"u": "https://www.youtube.com/watch?v=kvOMVpqFExo",
-"ch": "",
-"lg": "te",
-"len": "about 8 h (per summary)",
-"v": 0
-}
-],
-"81": [
-{
-"t": "LangChain Explained in Telugu - Build AI Agents from Scratch, LangGraph, RAG, MCP & LangSmith",
-"u": "https://www.youtube.com/watch?v=ShRMfWRWb_o",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 2
-}
-],
 "76": [
 {
 "t": "AI Agents Course (listed as Vamsi Bhavani free full course in Telugu)",
@@ -4181,34 +4966,6 @@
 "v": 0
 }
 ],
-"77": [
-{
-"t": "AI Agents Free Course in Telugu (n8n, agents, RAG, MCP; about 8 h per summary; title says \"(2027)\")",
-"u": "https://www.youtube.com/watch?v=kvOMVpqFExo",
-"ch": "",
-"lg": "te",
-"len": "about 8 h (per summary)",
-"v": 0
-}
-],
-"118": [
-{
-"t": "Kubernetes Full Course in 5.5 Hours (in Telugu)",
-"u": "https://www.youtube.com/watch?v=y8pRLoy7E_A",
-"ch": "",
-"lg": "te",
-"len": "about 5.5 h",
-"v": 2
-},
-{
-"t": "What is Helm in Telugu - Telugu DevOps Guru",
-"u": "https://www.youtube.com/watch?v=a_ublU79ru4",
-"ch": "Telugu DevOps Guru",
-"lg": "te",
-"len": "",
-"v": 0
-}
-],
 "140": [
 {
 "t": "Kubernetes Full Course in 5.5 Hours (in Telugu)",
@@ -4217,139 +4974,6 @@
 "lg": "te",
 "len": "about 5.5 h",
 "v": 2
-}
-],
-"131": [
-{
-"t": "Day-7: Real Time DevOps CI/CD Detailed Explanation (Mr.KK, Telugu DevOps per summary)",
-"u": "https://www.youtube.com/watch?v=Eo4k0VlSw70",
-"ch": "Mr.KK",
-"lg": "te",
-"len": "",
-"v": 0
-}
-],
-"121": [
-{
-"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
-"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
-},
-{
-"t": "Azure Data Factory Course in Telugu (తెలుగులో) - Part 1",
-"u": "https://www.youtube.com/watch?v=R3SxA6A09h0",
-"ch": "",
-"lg": "te",
-"len": "series",
-"v": 0
-}
-],
-"122": [
-{
-"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
-"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
-}
-],
-"123": [
-{
-"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
-"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
-},
-{
-"t": "Data Warehouse in Telugu",
-"u": "https://www.youtube.com/watch?v=xFLE1_V7u6M",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
-}
-],
-"124": [
-{
-"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
-"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
-}
-],
-"126": [
-{
-"t": "What is ETL? Tools, Technologies & Career Growth (Telugu per summary)",
-"u": "https://www.youtube.com/watch?v=TWSrPje2KUc",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
-}
-],
-"14": [
-{
-"t": "Job Interview Practice English + Telugu",
-"u": "https://www.youtube.com/watch?v=jwYTL5zZnx4",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
-}
-],
-"70": [
-{
-"t": "Job Interview Practice English + Telugu",
-"u": "https://www.youtube.com/watch?v=jwYTL5zZnx4",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
-}
-],
-"146": [
-{
-"t": "React with TypeScript Full Course in Telugu",
-"u": "https://www.youtube.com/watch?v=LfWPHX2gthQ",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
-},
-{
-"t": "React JS Full Course in Telugu (about 15 h per summary)",
-"u": "https://www.youtube.com/watch?v=1UdRDCIvdNk",
-"ch": "",
-"lg": "te",
-"len": "about 15 h",
-"v": 0
-},
-{
-"t": "Complete ReactJs Tutorial in Telugu (Telugu IT Tutorials per summary)",
-"u": "https://www.youtube.com/playlist?list=PLq_d8fc5zu_PZg-qa1g-ajOswMdKMyZ6H",
-"ch": "Telugu IT Tutorials",
-"lg": "te",
-"len": "17 videos",
-"v": 0,
-"pl": 1
-}
-],
-"158": [
-{
-"t": "React with TypeScript Full Course in Telugu",
-"u": "https://www.youtube.com/watch?v=LfWPHX2gthQ",
-"ch": "",
-"lg": "te",
-"len": "",
-"v": 0
 }
 ]
 }
